@@ -34,12 +34,44 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          s=Path('site/index.html').read_text(encoding='utf-8')
-          lines=s.splitlines()
-          for i,line in enumerate(lines):
-              if re.search(r'modal\.tree|classList.*tree|class=.*tree|roomCanvas|roomCtx|treeRoom|treeModal',line,re.I):
-                  print(f'--- MATCH LINE {i+1} ---')
-                  print('\n'.join(f'{j+1}: {lines[j]}' for j in range(max(0,i-3),min(len(lines),i+5))))
+          p=Path('site/index.html')
+          s=p.read_text(encoding='utf-8')
+
+          # Сохраняем прогресс основного прохождения на устройстве.
+          s,n=re.subn(r'(stage=1;)', r"\1store.set('mainStage','1');", s, count=1)
+          if n!=1: raise SystemExit('Не найден переход на первый этап')
+          s,n=re.subn(r"($('bar')\.style\.width=trust\+'%';)", r"\1store.set('trustProgress',String(trust));", s, count=1)
+          if n!=1: raise SystemExit('Не найдена шкала доверия')
+          s,n=re.subn(r'(stage=2;)', r"\1store.set('mainStage','2');", s, count=1)
+          if n!=1: raise SystemExit('Не найден переход на второй этап')
+          restore = """let memory='';
+          // Восстанавливаем основное прохождение на этом устройстве.
+          const savedStage=Number(store.get('mainStage'))||0;
+          trust=Math.max(0,Math.min(100,Number(store.get('trustProgress'))||0));
+          if(savedStage>=1){
+           if(savedStage>=2)trust=100;
+           reveal();
+           const hearts=Math.floor(trust/20);
+           $('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(5-hearts);
+           $('bar').style.width=trust+'%';
+           if(trust>=100){action.classList.remove('hidden');action.disabled=false;action.textContent='Открыть послание';tapPrompt.classList.remove('show');}
+           if(savedStage>=2)finish();
+          }"""
+          if "let memory='';" not in s: raise SystemExit("Не найден блок памяти")
+          s=s.replace("let memory='';",restore,1)
+
+          # Комната 512x608: масштабируем равномерно, заполняя экран.
+          css = '''
+          /* Полноэкранная комната: сохраняем пропорции и пиксельную чёткость. */
+          .modal.tree{position:fixed;inset:0;width:100vw;height:100dvh;min-height:100dvh;padding:0;gap:0;overflow:hidden;justify-content:center}
+          .modal.tree canvas.room{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(100dvh * 512 / 608));height:auto;max-width:none;max-height:none;aspect-ratio:512/608;image-rendering:pixelated!important;border-radius:0;box-shadow:none}
+          .modal.tree #say{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:31;width:max-content;max-width:90vw;padding:7px 10px;border-radius:8px;background:#21183acc}
+          .modal.tree .bar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:31}
+          .modal.tree .tray{z-index:32;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+          '''
+          if '</style>' not in s: raise SystemExit('Не найден конец CSS')
+          s=s.replace('</style>',css+'\n</style>',1)
+          p.write_text(s,encoding='utf-8')
           PY
           test -f site/index.html
       - name: Upload Pages artifact
