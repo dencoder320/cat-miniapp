@@ -62,16 +62,6 @@ jobs:
           if s.count("let memory='';")!=1: raise SystemExit('Не найден блок памяти')
           s=s.replace("let memory='';",restore,1)
 
-          css = '''
-          /* Полноэкранная комната: сохраняем пропорции и пиксельную чёткость. */
-          .modal.tree{position:fixed;inset:0;width:100vw;height:100dvh;min-height:100dvh;padding:0;gap:0;overflow:hidden;justify-content:center}
-          .modal.tree canvas.room{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(100dvh * 512 / 608));height:auto;max-width:none;max-height:none;aspect-ratio:512/608;image-rendering:pixelated!important;border-radius:0;box-shadow:none}
-          .modal.tree #say{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:31;width:max-content;max-width:90vw;padding:7px 10px;border-radius:8px;background:#21183acc}
-          .modal.tree .bar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:31}
-          .modal.tree .tray{z-index:32;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-          '''
-          if '</style>' not in s: raise SystemExit('Не найден конец CSS')
-          s=s.replace('</style>',css+'\n</style>',1)
           p.write_text(s,encoding='utf-8')
           PY
           test -f site/index.html
