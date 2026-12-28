@@ -33,17 +33,19 @@ jobs:
           find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p=Path('site/index.html')
           s=p.read_text(encoding='utf-8')
 
           # Сохраняем прогресс основного прохождения на устройстве.
-          s,n=re.subn(r'(stage=1;)', r"\1store.set('mainStage','1');", s, count=1)
-          if n!=1: raise SystemExit('Не найден переход на первый этап')
-          s,n=re.subn(r"($('bar')\.style\.width=trust\+'%';)", r"\1store.set('trustProgress',String(trust));", s, count=1)
-          if n!=1: raise SystemExit('Не найдена шкала доверия')
-          s,n=re.subn(r'(stage=2;)', r"\1store.set('mainStage','2');", s, count=1)
-          if n!=1: raise SystemExit('Не найден переход на второй этап')
+          old="if(stage!==0)return; stage=1;"
+          if s.count(old)!=1: raise SystemExit('Не найден первый этап')
+          s=s.replace(old,old+" store.set('mainStage','1');",1)
+          old="const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';"
+          if s.count(old)!=1: raise SystemExit('Не найдена шкала доверия')
+          s=s.replace(old,old+" store.set('trustProgress',String(trust));",1)
+          old="if(stage!==1||trust<100)return; stage=2;"
+          if s.count(old)!=1: raise SystemExit('Не найден второй этап')
+          s=s.replace(old,old+" store.set('mainStage','2');",1)
           restore = """let memory='';
           // Восстанавливаем основное прохождение на этом устройстве.
           const savedStage=Number(store.get('mainStage'))||0;
@@ -57,10 +59,9 @@ jobs:
            if(trust>=100){action.classList.remove('hidden');action.disabled=false;action.textContent='Открыть послание';tapPrompt.classList.remove('show');}
            if(savedStage>=2)finish();
           }"""
-          if "let memory='';" not in s: raise SystemExit("Не найден блок памяти")
+          if s.count("let memory='';")!=1: raise SystemExit('Не найден блок памяти')
           s=s.replace("let memory='';",restore,1)
 
-          # Комната 512x608: масштабируем равномерно, заполняя экран.
           css = '''
           /* Полноэкранная комната: сохраняем пропорции и пиксельную чёткость. */
           .modal.tree{position:fixed;inset:0;width:100vw;height:100dvh;min-height:100dvh;padding:0;gap:0;overflow:hidden;justify-content:center}
