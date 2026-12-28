@@ -4,15 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#100d20" />
-<title>Карина, это твой маленький мир</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<title>Маленький мир для Карины</title>
 <style>
   :root { color-scheme: dark; --night:#100d20; --lav:#cbb8ff; --pink:#ffb6dc; }
   * { box-sizing:border-box; }
-  html,body { margin:0; width:100%; height:100%; min-height:100%; background:var(--night); color:#fff; font-family:'Comfortaa',system-ui,sans-serif; }
-  h1 { font-family:'Marck Script','Comfortaa',cursive; font-weight:400; letter-spacing:0; }
+  html,body { margin:0; width:100%; height:100%; min-height:100%; background:var(--night); color:#fff; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   body { height:100svh; min-height:100svh; overflow:hidden; overscroll-behavior:none; }
   .scene { position:relative; height:100svh; min-height:100svh; display:grid; place-items:center; isolation:isolate; overflow:hidden;
     background:radial-gradient(ellipse at 50% 78%, #30233f 0%, #1b172c 43%, #100d20 82%); }
@@ -237,10 +233,10 @@
 .abook .item.on{border-color:#a4d007;background:#24381f}.abook .item.locked canvas{filter:grayscale(1) brightness(.45)}
 .abook .nav{display:flex;align-items:center;gap:14px;color:#c7d5e0;font-size:13px}.abook .nav button{font-size:22px;line-height:1;padding:6px 18px}.abook button:disabled{opacity:.35}
 /* Комната во всю ширину: над ней надпись, под ней поезд, кнопки прижаты к низу */
-.modal.tree canvas.room{--rw:min(100vw,calc((100svh - 52px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*128/191));width:var(--rw);flex:none;margin-top:calc(var(--rw)*25/128 + env(safe-area-inset-top,0px));margin-bottom:calc(var(--rw)*14/128 + 52px + env(safe-area-inset-bottom,0px))}
+.modal.tree canvas.room{--rw:min(100vw,calc((100svh - 98px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*128/191));width:var(--rw);flex:none;margin-top:calc(var(--rw)*25/128 + env(safe-area-inset-top,0px));margin-bottom:calc(var(--rw)*14/128 + 98px + env(safe-area-inset-bottom,0px))}
 .modal.tree .bar{position:fixed;z-index:2;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));justify-content:center}
 .modal.tree .bar button{height:40px;display:flex;align-items:center;padding:0 16px}
-.modal.tree #say{position:fixed;z-index:3;left:50%;translate:-50% 0;bottom:calc(52px + env(safe-area-inset-bottom,0px));width:max-content;max-width:94vw;min-height:0;padding:5px 10px;background:#1b1430e6;border-radius:10px;pointer-events:none}
+.modal.tree #say{position:fixed;z-index:3;left:50%;translate:-50% 0;bottom:calc(98px + env(safe-area-inset-bottom,0px));width:max-content;max-width:94vw;min-height:0;padding:5px 10px;background:#1b1430e6;border-radius:10px;pointer-events:none}
 /* в комнате уведомление сверху, чтобы не закрывать кнопки */
 body:has(.modal.tree) .steam{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}
 </style>
@@ -268,9 +264,9 @@ body:has(.modal.tree) .steam{bottom:auto;top:calc(8px + env(safe-area-inset-top,
   <button id="treeBtn" class="hidden" type="button" aria-label="Нарядить ёлку"><canvas width="40" height="44"></canvas><span>Ёлка</span></button>
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="content" aria-live="polite">
-    <div class="eyebrow" id="eyebrow">КАРИНА, ЭТОТ МИР ДЛЯ ТЕБЯ</div>
-    <h1 id="title">Карина, ты вернулась? Ураааа</h1>
-    <p class="hint" id="hint">Карина, кажется, здесь кто-то очень хочет с тобой познакомиться…</p>
+    <div class="eyebrow" id="eyebrow">МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ</div>
+    <h1 id="title">У меня есть для тебя сюрприз</h1>
+    <p class="hint" id="hint">Кажется, здесь кто-то хочет с тобой познакомиться…</p>
     <div class="cat-wrap" id="catWrap" role="button" tabindex="0" aria-label="Нажми на котика">
       <canvas id="cat" width="32" height="32"></canvas>
       <div class="purr-note" id="purrNote">мр-р-р…</div>
@@ -395,8 +391,8 @@ requestAnimationFrame(animate);
 
 function reveal(){
  if(stage!==0)return; stage=1;
- title.textContent='Карина, кажется, он выбрал именно тебя';
- hint.textContent='Карина, он немного волнуется. Познакомься с ним — нажми на котика!';
+ title.textContent='Кажется, он выбрал именно тебя';
+ hint.textContent='Он ждёт знакомства. Нажми прямо на котика!';
  tapPrompt.classList.add('show');
  
  catWrap.classList.add('awake');
@@ -483,7 +479,7 @@ function playPurr(){
 const $=id=>document.getElementById(id);
 const zones={
  ear:['За ушком… он зажмурился от счастья.','мр-р-р ♥',9],
- head:['Карина, он подставляет макушку под твою ладонь.','мурр…',7],
+ head:['Он подставляет макушку под ладонь.','мурр…',7],
  chin:['Подбородочек! Это его любимое место.','мр-р-р-р ♥',10],
  belly:['Животик? Хитрец ловит тебя лапками!','кусь!',4],
  tail:['Хвост трогать не очень любит… но тебе можно.','мяу?!',2]};
@@ -503,7 +499,7 @@ function addTrust(n){
 }
 function showZone(){ found(zone);
  const [text,sound]=zones[zone];
- hint.textContent=trust>=100?'Карина, он тебе полностью доверяет. Открывай послание!':text;
+ hint.textContent=trust>=100?'Он тебе полностью доверяет. Открывай послание!':text;
  purrNote.textContent=sound;
  if(zone==='belly')setReaction('playful'); if(zone==='tail')setReaction('curious'); if(zone==='ear')setReaction('bliss');
 }
@@ -561,7 +557,7 @@ function petCat(){
  purrNote.classList.add('show');
  playPurr();
  purrTimer=setTimeout(()=>catWrap.classList.remove('purring'),4200);
- const lines={shy:'Он немного смутился, но ему приятно…',curious:'Карина, кажется, ты его очень заинтересовала!',bliss:'Карина, от твоей нежности он совсем растаял.',playful:'Карина, смотри — он игриво подмигнул именно тебе!',stretch:'Карина, рядом с тобой ему так уютно, что он потянулся от удовольствия.'};
+ const lines={shy:'Он немного смутился, но ему приятно…',curious:'Ой, кажется, он заинтересовался тобой!',bliss:'Вот это да… кажется, он совсем растаял от нежности.',playful:'А теперь он игриво подмигнул тебе!',stretch:'Потянулся от удовольствия. Кажется, ему очень уютно!'};
  addTrust(zones[zone][2]); showZone();
 }
 // Every so often the cat curls its tail into a cozy resting pose.
@@ -623,19 +619,18 @@ catWrap.addEventListener('keydown',e=>{
 
 
 // ↓↓↓ Здесь можно написать свои пожелания ↓↓↓
-const WISHES=['Карина, пусть новый год будет добрым и щедрым на радости.','Карина, желаю тебе счастья, здоровья и тёплых вечеров!','Пусть, Карина, твои мечты сбываются, а чудеса случаются.','С Новым годом, Карина! Пусть дома всегда будет уютно.','Карина, пусть новый год принесёт тебе много поводов улыбаться.','Пусть у тебя, Карина, будет больше ярких впечатлений и спокойствия на душе!'];
+const WISHES=['Пусть новый год будет добрым и щедрым на радости.','Счастья, здоровья и тёплых вечеров в новом году!','Пусть мечты сбываются, а чудеса случаются.','С Новым годом! Пусть в доме всегда будет уютно.','Пусть новый год принесёт много поводов улыбаться.','Ярких впечатлений и спокойствия на душе!'];
 let napUntil=0;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let memory='';
 // Приветствие по времени суток и узнавание при возвращении.
 (()=>{
  const h=new Date().getHours(), hi=h>=5&&h<12?'Доброе утро':h<18&&h>=12?'Добрый день':h>=18&&h<23?'Добрый вечер':'Не засиживайся';
- eyebrow.textContent='МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ';
- title.textContent='ты вернулась? Ураааа';
+ eyebrow.textContent=hi+', Карина';
  if(store.get('visited')){const n=store.get('catName')||'Котик',gap=(Date.now()-(+store.get('lastVisit')||Date.now()))/36e5;
   const gifts=['пёрышко','блестящий фантик','еловую шишку','красную ниточку','пуговку'],gift=gifts[Math.random()*gifts.length|0];
   const [head,text]=gap>48?[n+' очень скучал','Он ждал тебя у окошка и теперь не отойдёт ни на шаг.']:gap<1?[n+': уже снова ты?','Как хорошо! Он только-только о тебе думал.']:h>=23||h<7?[n+' сладко спал','Проснулся, потому что услышал тебя.']:[n+' принёс подарок','Смотри, он раздобыл для тебя '+gift+'.'];
-  hint.textContent=text;memory=text;}
+  title.textContent=head;hint.textContent=text;memory=text;}
  store.set('lastVisit',Date.now());
  $('name').value=store.get('catName')||'';
 })();
@@ -841,7 +836,7 @@ setInterval(()=>{
  for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='heart-pop';h.textContent='♥';h.style.left=Math.random()*90+'%';h.style.top=30+Math.random()*60+'%';h.style.setProperty('--drift','0px');catWrap.appendChild(h);setTimeout(()=>h.remove(),1200)},i*160);
 },500);
 function bed(){px(6,40,36,6,'#8f6bd8');px(9,39,30,2,'#b99cf0');px(6,45,36,1,'#5d438f');for(let x=10;x<40;x+=6){px(x,42,2,2,'#ffd0e8')}}
-function sleepNow(now){found('sleep');napUntil=now+9000;tailCurlUntil=napUntil;catWrap.classList.add('sleeping');hint.textContent='Карина, он свернулся на пледике и спокойно сопит рядом с тобой. z-z-z';}
+function sleepNow(now){found('sleep');napUntil=now+9000;tailCurlUntil=napUntil;catWrap.classList.add('sleeping');hint.textContent='Свернулся на пледике и тихо сопит. z-z-z';}
 // Вид со спины: окно, луна и хвост.
 function drawWindow(t){
  ctx.clearRect(0,0,48,48);px(3,1,42,40,'#8a5c78');px(5,3,38,36,'#1f1743');px(5,27,38,12,'#43305f');
@@ -1352,7 +1347,7 @@ function openTree(){
  function hornNow(){fun.horn=performance.now()+7000;say.textContent='Ту-ту! Котик вскочил посмотреть на поезд.';trainWhistle();store.set('horn','1')}
  c.horn=hornNow;c.trainLeft=()=>trainX().x-49;
  function funTap(x,y){const n=performance.now();
-  if(!curtainsClosed&&x>=111&&x<=124&&y>=12&&y<=25){fun.vent=n+6000;say.textContent='Форточка открыта! Морозный пар, котик ёжится… Апчхи!';ding(330,.03,.4);setTimeout(()=>ding(900,.04,.1),1800);return true}
+  if(!curtainsClosed&&x>=107&&x<=124&&y>=12&&y<=31){fun.vent=n+6000;say.textContent='Форточка открыта! Морозный пар, котик ёжится… Апчхи!';ding(330,.03,.4);setTimeout(()=>ding(900,.04,.1),1800);return true}
   if(x>34&&x<80&&y<14){fun.mode=(fun.mode+1)%3;fun.look=n+5000;say.textContent=['Огоньки мигают по очереди.','Огоньки бегут волной.','Огоньки мягко дышат.'][fun.mode];ding(1320,.02,.3);return true}
   if(ctxRoom&&y>=134){const p=trainX().x;if(Math.abs(x-p)<14&&y>=146){hornNow();return true}}
   if(x>86&&x<122&&y>68&&y<90&&++fun.socks%2===0){fun.fish=n+6000;say.textContent='Из носка выглянула рыбка! Котик тянется к ней.';ding(1047,.03,.4);return true}
@@ -1376,9 +1371,9 @@ function openTree(){
  function roomFun(g,t,now){ctxRoom=g;
   // гирлянда
   for(let i=0;i<8;i++){const x=36+i*6,on=fun.mode===0?(i+(t*2|0))%2:fun.mode===1?Math.sin(t*5-i)>0:Math.sin(t*2)>-.2;B(g,x,3+Math.sin(i/7*Math.PI)*3,6,.5,'#2f5a4a');E(g,x+3,6+Math.sin(i/7*Math.PI)*3,1.5,2,on?['#ff8fb8','#ffe29a','#9ad8ff'][i%3]:'#5a4a70')}
-  if(!curtainsClosed){const open=now<fun.vent;B(g,113,14,9,9,'#c28aa4');B(g,114,15,7,7,open?'#141a40':'#9ab8e8aa');B(g,open?111:117,17,1.5,3,'#ffd766');
-   if(open)for(let i=0;i<22;i++){const u=(t*.5+hash(i))%1;g.globalAlpha=1-u;E(g,117-u*(30+hash(i+3)*30),19+u*(20+hash(i+7)*70)+Math.sin(t*4+i)*3,i%4?1:1+u*5,i%4?1:1+u*3,'#eef6ff')}g.globalAlpha=1}
-  if(now>fun.mug+5000){fun.spill=now+2500;fun.mug=now+40000;say.textContent='Дзынь! Кружка всё-таки упала.';ding(180,.05,.2)}
+  if(!curtainsClosed){const open=now<fun.vent;fun.sash=(fun.sash||0)+((open?1:0)-(fun.sash||0))*.18;drawVent(g,t,fun.sash);
+    if(open)for(let i=0;i<22;i++){const u=(t*.5+hash(i))%1;g.globalAlpha=(1-u)*fun.sash;E(g,115-u*(30+hash(i+3)*30),21+u*(20+hash(i+7)*70)+Math.sin(t*4+i)*3,i%4?1:1+u*5,i%4?1:1+u*3,'#eef6ff')}g.globalAlpha=1}
+if(now>fun.mug+5000){fun.spill=now+2500;fun.mug=now+40000;say.textContent='Дзынь! Кружка всё-таки упала.';ding(180,.05,.2)}
   if(now<fun.spill){E(g,37,147,6,1.5,'#6b3a2a');for(let i=0;i<5;i++)B(g,33+i*2,145-((t*6+i)%4),1,1,'#8a5a38')}
   if(now<shake)for(let i=0;i<60;i++)B(g,(hash(i)*128+Math.sin(t*3+i)*5),(hash(i+40)*150+t*(20+i%17))%150,1,1,'#fff');
   if(dark){for(let i=0;i<8;i++)glow(g,39+i*6,7,5,['255,143,184','255,226,154','154,216,255'][i%3],.5);
@@ -1409,7 +1404,12 @@ function openTree(){
   return true;
  }
  const inTree=(x,y)=>y>26&&y<118&&Math.abs(x-53)<(y-14)*.43;
- w.onclick=e=>{idle=performance.now();
+ let hold=0;
+  {const bar=w.querySelector('.bar');bar.style.cssText='flex-wrap:wrap;gap:6px';window.noSwat=!!+store.get('noSwat');
+   add(bar,'button','🤲 На ручки',()=>{const n=performance.now();if(hold)return;hold=n;dark=false;hop=0;swipe=null;window.play=null;if(n<flare)flare=n-3000;peek=0;nextPeek=n+20000;fun.horn=fun.fish=fun.look=0;say.textContent='Котика берут на ручки…'});
+   const guard=add(bar,'button','',()=>{window.noSwat=!window.noSwat;store.set('noSwat',window.noSwat?'1':'0');label();say.textContent=window.noSwat?'Ёлочка под защитой: котик не сбивает игрушки.':'Котику снова можно играть с игрушками.'});
+   const label=()=>{guard.textContent=window.noSwat?'🛡 Не сбивает':'🐾 Сбивает';guard.setAttribute('aria-pressed',window.noSwat)};label()}
+  w.onclick=e=>{idle=performance.now();
   const cl=e.target.closest('.clear');if(cl){if(performance.now()<armed){balls=[];swipe=null;party=0;save();armed=0;cl.textContent='Снять игрушки';say.textContent='Ёлочка готова к новому наряду.'}else{armed=performance.now()+3000;cl.textContent='Точно снять все?';setTimeout(()=>cl.textContent='Снять игрушки',3000)}}const b=e.target.closest('.ball');if(b)select(+b.dataset.i);if(e.target.closest('.book'))openBook();const closeBtn=e.target.closest('button.close');if(closeBtn){e.preventDefault();e.stopPropagation();if(typeof timer!=='undefined')clearInterval(timer);w.remove()}};
  c.onpointerdown=e=>{idle=performance.now();const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
   const down=balls.findIndex(b=>b.fall&&Math.hypot(b.x-x,b.y-y)<10);
@@ -1423,7 +1423,8 @@ function openTree(){
   if(store.get('adv28')&&!w.querySelector('.ball[data-i="8"]')){renderPicks();select(kind)}
   const now=performance.now(),t=now/1000,hung=balls.filter(b=>!b.fall);
   const sleepyT=now-idle-40000;
-  if(!dark&&!swipe&&!window.play&&!hop&&sleepyT<0&&now>party&&now>next&&hung.length>1){const b=hung.sort((p,q)=>(q.x+q.y)-(p.x+p.y))[0];swipe={b,t:now};}
+  if(window.noSwat&&swipe&&!swipe.b.fall)swipe=null;
+  if(!window.noSwat&&!hold&&!dark&&!swipe&&!window.play&&!hop&&sleepyT<0&&now>party&&now>next&&hung.length>1){const b=hung.sort((p,q)=>(q.x+q.y)-(p.x+p.y))[0];swipe={b,t:now};}
   g.save();if(now<jolt){const a=(jolt-now)/260;g.translate(Math.sin(now/17)*1.6*a,Math.cos(now/23)*a)}
   g.drawImage(bg,0,0);
   const tk=Math.max(0,1-(now-treeAt)/1400),sway=y=>Math.sin((now-treeAt)/75)*3.2*tk*tk*Math.max(0,Math.min(1,(122-y)/100));
@@ -1509,11 +1510,16 @@ function openTree(){
    R(s.x+s.vx*u*14,s.y+s.vy*u*14+u*u*6,1.5,1.5,s.col);
   }
   g.globalAlpha=1;
-  if(!hop&&!swipe&&!window.play&&now>nextHop&&sleepyT<0&&now>flare){hop=now+9000;lying=!lying}
+  if(!hold&&!hop&&!swipe&&!window.play&&now>nextHop&&sleepyT<0&&now>flare){hop=now+9000;lying=!lying}
   if(hop&&now>hop){hop=0;nextHop=now+20000;next=now+6000}
   g.globalAlpha=dark?.78:1;
   g.save();g.translate(0,dark||!hop?-4:0);
-  if(dark){g.restore();g.save();g.translate(0,-4);swipe=null;drawSleeper(g,t)}
+  if(hold){const e=(now-hold)/1000;swipe=null;next=now+6000;nextHop=now+15000;
+     drawHold(g,t,e);
+     if(e>3.3&&e<3.4)say.textContent='Мррр… Ему так уютно у тебя на руках ♥';
+     if(e>3.2&&e<7&&now>(window.purrAt||0)){window.purrAt=now+110;ding(55+Math.random()*10,.035,.12)}
+     if(e>=HOLD_END){hold=0;say.textContent='Котик снова на полу и очень доволен.'}}
+   else if(dark){g.restore();g.save();g.translate(0,-4);swipe=null;drawSleeper(g,t)}
   else if(now<flare){swipe=null;fireWear=outfit===3||winter;fireScene(g,t,now,(now-flareAt)/1000,now-petAt<1800?pets:0);}
 
    else if(flare&&now-flare<2400&&!hop){swipe=null;fireWear=outfit===3||winter;leaveFire(g,t,(now-flare)/1000)}
@@ -1595,9 +1601,8 @@ function openTree(){
    }
   }
   g.restore();drawTrain(g,t);for(const b of balls)if(b.fall&&b.y>=139&&Math.abs(b.vx||0)<.3&&Math.abs(b.vy||0)<.5){E(g,b.x+1,b.y+3.5,6.5,1.8,'rgba(40,8,25,.45)');g.save();g.beginPath();g.rect(b.x-10,b.y-10,20,13.5);g.clip();g.translate(b.x,b.y);g.rotate(b.rot||0);g.drawImage(toyPix(b.c),-4.5,-5.5,9,11);g.restore();E(g,b.x-3,b.y+3.6,3,.8,'#b8304f')}
-  g.globalAlpha=1;decor(now,t);roomFun(g,t,now);
+  g.globalAlpha=1;decor(now,t);roomFun(g,t,now);roomGlow(g,t);
   if(done(28)){R(88,64,13,2,'#dcecff');for(const a of [89,93,97]){R(a,61,3,3,'#c98a4f');R(a+1,61,1,1,'#fff')}}
-  if(done(29)){R(91,48,7,6,'#fff');R(92,43,5,5,'#fff');R(93,44,1,1,'#222');R(95,44,1,1,'#222');const q=(store.get('snowStyle')||'0,0').split(',');R(92,47,5,1,SNOW_COL[q[0]]);R(92,41,5,2,HAT_COL[q[1]]);R(93,39,3,2,HAT_COL[q[1]])}
   if((store.get('baked')||'').split(',').length>=3){R(25,32,11,13,'#fff3e8');R(27,35,7,1,'#c9a9c0');R(27,37,7,1,'#c9a9c0');R(28,40,5,4,'#ffd766')}
   if(+store.get('snowBest')){R(119,58,7,5,'#ffd766');R(118,59,1,2,'#ffd766');R(126,59,1,2,'#ffd766');R(121,63,3,2,'#c98a2e');R(120,65,5,1,'#c98a2e');R(120,59,1,2,'#fff6c8')}
   if(mailReady()){R(89,46,9,7,'#fff3e8');R(90,47,7,1,'#c9a9c0')}
@@ -1692,10 +1697,9 @@ function catHead(g,x,y,t){
  const k=lidQ;
  for(const m of [-1,1]){const e=x+m*8;
   const P=(a,b,w,h,c)=>B(g,a,b,w,h,c);
-  if(k>=0.95){B(g,e-6,y+1,12,2,'#5a2a20');B(g,e-5,y+2,10,1,'#f3a64e')}
-  else if(eyeHappy){for(let u=-5;u<=5;u++)P(e+u,y+Math.round(u*u/9)-1,1,2,'#5a2a20')}
+  if(eyeHappy){for(let u=-5;u<=5;u++)P(e+u,y+Math.round(u*u/9)-1,1,2,'#5a2a20')}
   else almondEye(P,e,y+1,m,eyeCross?-m*eyeCross:eyeGX,eyeGY);
-  if(k>0&&k<0.95){const h=Math.round(k*10);B(g,e-6,y-4,12,h,'#f3a64e');B(g,e-5,y-4+Math.min(h,7),10,1,'#5a2a20')}
+  if(k>0){const h=Math.round(k*10);B(g,e-6,y-4,12,h,'#f3a64e');B(g,e-5,y-4+Math.min(h,7),10,1,'#5a2a20')}
   E(g,x+m*13,y+8,4,2,'#ff7f8e55')}
  T(g,[[x-3,y+5],[x+3,y+5],[x,y+8]],'#e07c88');B(g,x,y+8,1,2,'#78404a');B(g,x-1,y+5,2,1,'#ffc0c8');for(const m of [-1,1])for(const [a,b] of [[5,8],[7,9],[5,10]])B(g,x+m*a,y+b,1,1,'#c98a5a');for(const [a,b] of [[-4,9],[-3,10],[-2,10],[-1,10],[1,10],[2,10],[3,10],[4,9]])B(g,x+a,y+b,1,1,'#78404a');
  drawAcc(g,x,y);
@@ -2272,6 +2276,143 @@ function panelHouse(g,x,y,w,h,seed,blink){const now=performance.now()/1000;B(g,x
  for(let i=x+8;i<x+w-6;i+=18){B(g,i,y-7,5,7,'#2a2444');B(g,i-1,y-9,7,2,'#e4efff')}}
 let cityCv=null;
 // ===== Вид из окна: сибирский мороз. Слои от неба к веткам, всё стоит на земле =====
+// Форточка: наличник, морозное стекло, петли, ручка и распахнутая створка (o: 0..1)
+function drawVent(g,t,o){const x=108,y=13;
+ B(g,x,y,15,16,'#6e3f5c');B(g,x+.5,y+.5,14,15,'#c28aa4');B(g,x+.5,y+.5,14,.8,'#f0cfdc');B(g,x+2,y+2,11,12,'#141a40');
+ for(const [a,b] of [[4,4],[10,5],[7,9]])B(g,x+a,y+b,.6,.6,Math.sin(t*2+a)>0?'#fff':'#8d9ad0');
+ const L=x+2,w=11-o*6,d=o*2.5,R0=L+w;
+ T(g,[[L,y+2],[R0,y+2+d],[R0,y+14-d]],'#e3a9c0');T(g,[[L,y+2],[R0,y+14-d],[L,y+14]],'#e3a9c0');
+ const i=1.2;T(g,[[L+i,y+3.2],[R0-i,y+3.2+d],[R0-i,y+12.8-d]],'#8fb2e6');T(g,[[L+i,y+3.2],[R0-i,y+12.8-d],[L+i,y+12.8]],'#8fb2e6');
+ B(g,L+w/2-.3,y+3+d/2,.7,10-d,'#e3a9c0');B(g,L+i,y+7.7,w-i*2,.7,'#e3a9c0');
+ for(let k=0;k<7;k++){B(g,L+i+k*.35*w/11,y+12-hash(k)*2,.7,.7,'#f4f8ff');B(g,R0-i-.7-hash(k+9)*2*w/11,y+4+d+k*.3,.7,.7,'#f4f8ff')}
+ B(g,L+i+.6,y+4,.6,3,'#ffffff99');
+ for(const h of [3,11.5]){B(g,L-.8,y+h,1.4,2,'#c98a2e');B(g,L-.8,y+h,1.4,.5,'#ffe29a')}
+ E(g,R0-.8,y+8,1,1,'#c98a2e');B(g,R0-1.2,y+8,.8,2.6,'#ffd766');
+ B(g,x-1,y+16,17,1.6,'#f0cfdc');B(g,x-1,y+17.6,17,.8,'#6e3f5c');for(let a=0;a<15;a+=2.5)E(g,x+a+.5,y+16,1.6,.9+hash(a)*.6,'#eef6ff');
+ B(g,x+13,y+17,.8,2+Math.sin(t)*.3,'#cfe6ff')}
+// Котика берут на ручки: подошли, присели, подняли, покачали, опустили, ушли
+const HOLD_END=9.6;
+const girlCv=document.createElement('canvas');girlCv.width=252;girlCv.height=258;
+// Пиксель-арт девочки: каждая часть растеризуется по пикселям, с цветной обводкой и ступенчатой тенью
+const GW=252,GH=258,GS=1.5;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const pxBuf=()=>{const m=new Map();return{m,set(x,y,c){if(x>=0&&y>=0&&x<GW&&y<GH)m.set(y*GW+x,c)},has(x,y){return m.has(y*GW+x)},
+ map(x,y,rows,pal,flip){rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch])this.set(x+(flip?r.length-1-i:i),y+j,pal[ch])}))}}};
+// формы (координаты в пикселях спрайта)
+const sEll=(cx,cy,rx,ry)=>({b:[cx-rx,cy-ry,cx+rx,cy+ry],f:(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1});
+const sPoly=p=>({b:[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))],
+ f:(x,y)=>{let n=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)n=!n}return n}});
+const sLimb=(p,w)=>{const r=w/2;return{b:[Math.min(...p.map(a=>a[0]))-r,Math.min(...p.map(a=>a[1]))-r,Math.max(...p.map(a=>a[0]))+r,Math.max(...p.map(a=>a[1]))+r],
+ f:(x,y)=>p.slice(1).some(([c,d],i)=>{const[a,b]=p[i],u=c-a,v=d-b,k=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));return(x-a-u*k)**2+(y-b-v*k)**2<=r*r})}};
+// слитная часть из нескольких форм: обводка line, блик light сверху-слева, тень shade снизу-справа
+function part(buf,shapes,{base,shade,light,line,depth=2,tex}){
+ const inside=(x,y)=>shapes.some(s=>x+.5>=s.b[0]&&x+.5<=s.b[2]&&y+.5>=s.b[1]&&y+.5<=s.b[3]&&s.f(x+.5,y+.5));
+ const x0=Math.floor(Math.min(...shapes.map(s=>s.b[0])))-1,y0=Math.floor(Math.min(...shapes.map(s=>s.b[1])))-1,
+  x1=Math.ceil(Math.max(...shapes.map(s=>s.b[2])))+1,y1=Math.ceil(Math.max(...shapes.map(s=>s.b[3])))+1,W=x1-x0+1,M=new Uint8Array(W*(y1-y0+1));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inside(x,y))M[(y-y0)*W+x-x0]=1;
+ const at=(x,y)=>x>=x0&&x<=x1&&y>=y0&&y<=y1&&M[(y-y0)*W+x-x0];
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  if(at(x,y)){let c=base;if(shade&&(!at(x+depth,y)||!at(x,y+depth)))c=shade;else if(light&&(!at(x-2,y)||!at(x,y-2)))c=light;
+   buf.set(x,y,(tex&&tex(x,y,c))||c)}
+  else if(line&&(at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)))buf.set(x,y,line)}}
+function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:true});
+ const S=(a,b)=>{const u=Math.max(0,Math.min(1,(e-a)/(b-a)));return u*u*(3-2*u)};
+ const walk=S(0,1.3),away=S(8.3,HOLD_END),crouch=S(1.3,2.1)-S(2.2,3.3)+S(7,7.9)-S(8,8.4),lift=S(2.2,3.3)-S(7,7.9);
+ const moving=(e<1.3||e>8.4),step=moving?Math.sin(e*11)*3:0,sway=Math.sin(t*2.2)*1.6*(e>3.3&&e<7?1:0);
+ const px=140-66*walk+66*away+sway,br=Math.sin(t*1.8)*.6,hip=114+crouch*22-Math.abs(step)*.3,sh=hip-34+br*.5,hy=sh-12+br*.3;
+ const tilt=lift*.16+Math.sin(t*.7)*.02,sw=Math.round(Math.sin(t*2.4)-step*.4),blink=t%3.7<.16;
+ const catX=78+(px+4-78)*lift,catY=144+(sh+30+br*.4-144)*lift,cw=44-8*lift;
+ const X=Math.round(px*GS),SH=Math.round(sh*GS),HIP=Math.round(hip*GS),HY=Math.round(hy*GS),FL=Math.round(146*GS);
+ const flush=buf=>{const d=lc.createImageData(GW,GH),p=d.data,f=.2+.04*Math.sin(t*7)+.03*Math.sin(t*11);
+  for(const[k,c]of buf.m){const u=(k%GW-X+27)/54;let[r,g,b]=rgb(c);
+   const mix=(q,a)=>{r+=(q[0]-r)*a;g+=(q[1]-g)*a;b+=(q[2]-b)*a};
+   if(u<.22)mix([255,160,70],f);else if(u<.38)mix([255,175,95],f*.5);else if(u>.76)mix([90,110,220],.13);
+   p.set([r,g,b,255],k*4)}
+  lc.putImageData(d,0,0);main.save();main.imageSmoothingEnabled=false;main.drawImage(girlCv,0,0,168,172);main.restore()};
+ // голова наклоняется сдвигом целых рядов и столбцов, чтобы пиксели не «рассыпались»
+ const tiltHead=(src,dst)=>{const pv=HY+14;for(const[k,c]of src.m){const x=k%GW,y=k/GW|0,nx=x+Math.round((pv-y)*tilt);dst.set(nx,y+Math.round((nx-X)*tilt),c)}};
+
+ const HAIR={base:'#7a4529',shade:'#5a2f22',light:'#98582f',line:'#33171f'},SKIN={base:'#ffd9bd',shade:'#eeb094',light:'#ffe8d4',line:'#7c3b3c'},
+  RED={base:'#cc3b58',shade:'#9c2749',light:'#e4586b',line:'#45142c'},GREEN={base:'#3f8f6c',shade:'#2a664f',light:'#5cb288',line:'#173528'},
+  JEAN={base:'#4276bd',shade:'#2f5592',light:'#6198da',line:'#1c2a4c'},SLIP={base:'#ef9440',shade:'#c96a2c',light:'#ffb45e',line:'#6a2c1e'};
+ const WHITE='#fff3e8',GOLD='#ffd766';
+
+ E(main,px,149,16,3,'#1a0d1855');
+ const out=pxBuf();
+ // каре сзади: мягкий объём, кончики подвёрнуты внутрь
+ const hb=pxBuf();part(hb,[sEll(X,HY-3,19,19),sPoly([[X-19,HY-3],[X+19,HY-3],[X+21+sw,HY+12],[X+18+sw,HY+17],[X+11,HY+18],[X,HY+12],[X-11,HY+18],[X-18+sw,HY+17],[X-21+sw,HY+12]])],
+  {...HAIR,base:'#673823',light:'#7a4529',depth:3});tiltHead(hb,out);
+ // ноги: джинсы одним силуэтом, швы и подвороты
+ const legs=[sPoly([[X-14,HIP-3],[X+14,HIP-3],[X+13,HIP+10],[X-13,HIP+10]])],seams=[];
+ for(const m of [-1,1]){const f=X+Math.round((m*5+m*step)*GS),knee=[X+m*(7+crouch*13),(HIP+FL-2)/2],top=[X+m*7,HIP+6],end=[f,FL-8];
+  legs.push(sLimb([top,knee],12),sLimb([knee,end],11));seams.push([top,knee,end,m,f])}
+ part(out,legs,{...JEAN,depth:3});
+ for(const[top,knee,end,m]of seams){part(out,[sLimb([[top[0]-m,top[1]+4],[knee[0]-m*2,knee[1]],[end[0]-m,end[1]-4]],1.3)],{base:'#6fa6e4'});
+  for(let i=-5;i<=5;i++){out.set(end[0]+i,end[1]+1,'#8dbdf0');out.set(end[0]+i,end[1]+2,'#6198da')}}
+ for(let y=HIP+4;y<HIP+13;y++)out.set(X,y,'#1c2a4c');
+ // пушистые тапочки-котики
+ for(const[, , , ,f]of seams){const y=FL-3;
+  part(out,[sEll(f,y+2,8.5,6),sPoly([[f-8,y],[f-7,y-8],[f-2,y-3]]),sPoly([[f+8,y],[f+7,y-8],[f+2,y-3]])],SLIP);
+  for(const n of [-1,1]){out.set(f+n*6,y-4,'#ffc2b0');out.set(f+n*5,y-3,'#ffc2b0');out.set(f+n*4,y,'#33171f');out.set(f+n*4,y+1,'#33171f');out.set(f+n*3,y,'#33171f');out.set(f+n*3,y+1,'#33171f');out.set(f+n*3,y,'#ffffff')}
+  out.map(f-4,y+2,['..www..','wwwpwww','wwmwmww','.wwwww.'],{w:'#fff0cf',p:'#e8607e',m:'#8a4034'});out.set(f,y-3,'#c96a2c');out.set(f-2,y-3,'#c96a2c');out.set(f+2,y-3,'#c96a2c')}
+ // новогодний свитер
+ const sweat=[sPoly([[X-11,SH-5],[X+11,SH-5],[X+17,SH-1],[X+17,SH+8],[X+15,SH+26],[X+18,HIP+3],[X+17,HIP+6],[X-17,HIP+6],[X-18,HIP+3],[X-15,SH+26],[X-17,SH+8],[X-17,SH-1]])];
+ part(out,sweat,{...RED,depth:4,tex:(x,y,c)=>{const dx=x-X+60,w=c===RED.shade?'#d9bfc4':WHITE;
+  for(const b of [SH+2,HIP-10]){const r=y-b,z=Math.abs((dx%6)-3);if(r===0||r===8)return w;if(r>=2&&r<=6&&r===2+z+(z>2?1:0))return w;if(r===4&&dx%6===0)return GOLD}
+  if((y===SH+13||y===HIP-13)&&dx%4===0)return w}});
+ out.map(X-7,SH+14,['.......y.......','......yYy......','.......g.......','......gGg......','.....gGggd.....','....ggggggd....','......gGg......','....gGgrggd....','...ggggggggd...','.....gGggd.....','...gGggggygd...','..grggggggggd..','..ddddddddddd..','......ttt......','......ttt......'],
+  {y:GOLD,Y:'#fff6c4',g:'#3f9a70',G:'#6cc795',d:'#25604a',r:'#ffe08a',t:'#8a4a36'});
+ for(const[x,y]of [[-12,17],[11,15],[-10,28],[13,27]]){out.set(X+x,SH+y,WHITE);for(const[a,b]of [[1,0],[-1,0],[0,1],[0,-1]])out.set(X+x+a,SH+y+b,'#f0a9b8')}
+ part(out,[sPoly([[X-17,HIP+2],[X+17,HIP+2],[X+17,HIP+7],[X-17,HIP+7]])],{...GREEN,depth:1,tex:(x,y)=>(x-X+60)%3===0&&GREEN.shade});
+ // шея и ворот
+ part(out,[sPoly([[X-4,HY+10],[X+4,HY+10],[X+4,SH-2],[X-4,SH-2]])],{base:SKIN.shade,line:SKIN.line});
+ part(out,[sPoly([[X-8,SH-7],[X-4,SH-5],[X,SH-4],[X+4,SH-5],[X+8,SH-7],[X+7,SH-2],[X,SH+1],[X-7,SH-2]])],{...GREEN,depth:1,tex:(x,y,c)=>(x-X+60)%2===0&&y>SH-4&&GREEN.shade});
+ // лицо
+ const h=pxBuf();part(h,[sEll(X+.5,HY-2,13,13),sEll(X+.5,HY+3,12,12.5)],{...SKIN,light:null});
+ const shut=lift>.6,eyeY=HY-1,pal={k:'#33171f',w:'#fffaf5',b:'#7a452f',B:'#a8663c',p:'#1d0d18',H:'#ffffff',s:'#d98c80'};
+ for(const m of [-1,1]){const x=m<0?X-9:X+2;
+  if(shut)h.map(x,eyeY+1,['k......k','.k....k.','..kkkk..'],pal,m>0);
+  else if(blink)h.map(x,eyeY+2,['kkkkkkkk'],pal);
+  else{h.map(x,eyeY-1,['.kkkkkk.','kkkkkkkk','.wbppbw.','.wbppbw.','.wBBBBw.','..ssss..'],pal,m>0);h.set(x+3,eyeY+1,'#ffffff');h.set(x+4,eyeY+3,'#ffd9a8')}
+  h.map(x+1,HY-6-(shut?1:0),['..bbbb','bb....'],{b:'#8a5036'},m>0);
+  h.map(m<0?X-11:X+7,HY+6,['.rrr.','rrrrr','.rrr.'],{r:'#ffaaa6'})}
+ h.set(X,HY+5,'#d98c80');h.set(X+1,HY+5,'#eeb094');
+ if(shut)h.map(X-3,HY+8,['mmmmmmm','.mtttm.','..mmm..'],{m:'#a8364f',t:'#f48a96'});
+ else h.map(X-3,HY+8,['m.....m','.mmmmm.','..lll..'],{m:'#b0405a',l:'#f29a9c'});
+ // чёлка и боковые пряди каре
+ const lock=(m)=>sPoly([[X+m*9,HY-10],[X+m*17,HY-8],[X+m*19,HY+4],[X+m*19+sw,HY+12],[X+m*16+sw,HY+17],[X+m*10+sw,HY+17],[X+m*13+sw,HY+11],[X+m*13,HY+1],[X+m*11,HY-4]]);
+ const cap=sEll(X+.5,HY-6,17,15.5);
+ const PX=X-3,edge=x=>HY-12+Math.min(12,((x-PX)/17)**2*11);
+ part(h,[{b:[cap.b[0],cap.b[1],cap.b[2],HY+2],f:(x,y)=>cap.f(x,y)&&y<edge(x)},lock(-1),lock(1)],{...HAIR,depth:3});
+ // пряди и блик-«нимб» на волосах
+ for(let y=HY-20;y<edge(PX);y++){h.set(PX,y,'#4a241c');if(y>HY-18)h.set(PX+1,y,'#98582f')}
+ for(const[m,n]of [[1,9],[1,13],[-1,8],[-1,11]])for(let k=3;k<n;k++){const x=PX+m*k;h.set(x,Math.round(edge(x))-4-(n>10?3:0),'#5a2f22')}
+ for(let x=-12;x<=11;x++){const y=HY-17+Math.round(x*x/34);if((x+30)%5){h.set(X+x,y,'#c07a42');if(x>-9&&x<3)h.set(X+x,y+1,(x+30)%2?'#e8a560':'#c07a42')}}
+ for(const m of [-1,1])for(let j=-2;j<11;j++){h.set(X+m*15+(j>6?sw:0),HY+j,j<4?'#a8663c':'#5a2f22')}
+ // заколка-остролист
+ h.map(X+8,HY-15,['..gg...','.gGgrr.','ggg.rRr','....rr.','...gg..'],{g:'#2f7a58',G:'#6cc795',r:'#e4405c',R:'#ffb0bc'});
+ tiltHead(h,out);
+ const arms=pxBuf(),reach=Math.max(lift,S(1.5,2.2)-S(8,8.5)),front=reach<.05?out:arms,A_=[];
+ for(const m of [-1,1]){const sx=px+m*10,hx=px+m*15.5+(catX+m*11-px-m*15.5)*reach,hz=hip+1+(catY-4-hip-1)*reach,
+   el=[sx+m*(3.5+8.5*reach),(sh+3+hz)/2*(1-reach)+(hz-4)*reach],P=([a,b])=>[a*GS,b*GS],A=P([sx,sh+3]),B_=P(el),H=P([hx,hz]);
+  A_.push({m,A,B_,H});part(out,[sLimb([A,B_],10)],{...RED,depth:3});
+  for(const a of [.45,.62]){const c=[A[0]+(B_[0]-A[0])*a,A[1]+(B_[1]-A[1])*a];
+   for(let i=-4;i<=4;i++){const x=Math.round(c[0])+i,y=Math.round(c[1])+(a>.5&&(i&1)?1:0);if(out.has(x,y))out.set(x,y,WHITE)}}}
+ for(const{m,B_,H}of A_){const mid=[(B_[0]+H[0]*4)/5,(B_[1]+H[1]*4)/5],d=Math.hypot(H[0]-mid[0],H[1]-mid[1])||1,w=[H[0]-(H[0]-mid[0])/d*4.5,H[1]-(H[1]-mid[1])/d*4.5],
+   hcx=Math.round(H[0]-m*reach*2),hcy=Math.round(H[1]),hand=[sEll(hcx,hcy+1,4.2,4)];
+  for(let i=0;i<3;i++)hand.push(sLimb([[hcx,hcy-2+i*3],[hcx-m*(3+reach*5),hcy-2+i*3+(1-reach)*4]],2.6));
+  part(front,[sLimb([B_,mid],9)],{...RED,depth:3});
+  part(front,[sLimb([mid,w],7.6)],{...GREEN,depth:1,tex:(x,y)=>(x+y)%3===0&&GREEN.shade});
+  part(front,hand,{...SKIN,depth:1});
+  if(reach>.5)for(let i=0;i<2;i++)for(let k=1;k<6;k++)front.set(hcx-m*(k+1),hcy+i*3-1,SKIN.shade)}
+ flush(out);
+ if(lift<.02&&crouch<.05){E(main,78,147,19,3,'#1a0d1855');sitAt(main,t,FLOOR,1)}else sitAt(main,t,{x:catX,y:catY,w:cw,h:cw},1);
+
+ { // тёплый свет на шёрстке котика
+  main.save();main.globalCompositeOperation='lighter';const lx=lift<.02&&crouch<.05?78:catX,ly=(lift<.02&&crouch<.05?144:catY)-22,q=main.createRadialGradient(lx-10,ly,2,lx,ly,26);
+  q.addColorStop(0,`rgba(255,150,60,${.13+.03*Math.sin(t*7)})`);q.addColorStop(1,'rgba(255,150,60,0)');main.fillStyle=q;main.fillRect(lx-28,ly-28,56,56);main.restore()}
+ flush(arms);
+ if(e>3.3&&e<7)for(let i=0;i<3;i++){const u=(e*.7+i/3)%1,x=px+[-22,21,-15][i],y=sh+6-u*26;main.globalAlpha=1-u;E(main,x-1.3,y,1.7,1.7,'#ff7fbd');E(main,x+1.3,y,1.7,1.7,'#ff7fbd');T(main,[[x-3,y+.5],[x+3,y+.5],[x,y+4]],'#ff7fbd');main.globalAlpha=1}}
 function drawCity(g,t){if(!cityCv){cityCv=document.createElement('canvas');cityCv.width=168;cityCv.height=172}
  const x=cityCv.getContext('2d'),R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},h=n=>hash(n+500);x.setTransform(2,0,0,2,0,0);
  const grad=(y0,y1,stops)=>{const q=x.createLinearGradient(0,y0,0,y1);stops.forEach((c,i)=>q.addColorStop(i/(stops.length-1),c));return q};
@@ -2307,12 +2448,17 @@ function drawCity(g,t){if(!cityCv){cityCv=document.createElement('canvas');cityC
  fir(2,90,22,7);fir(13,91,15,5);fir(82,90,20,7);fir(71,91,14,5);
  // снег в два слоя и искры мороза
  for(let i=0;i<46;i++){const near=i%6===0,sz=near?1.4:.6;x.globalAlpha=near?.95:.6;R((h(i+60)*84+Math.sin(t*.8+i)*3+84)%84,(h(i+90)*86+t*(near?6:2.5))%86,sz,sz,'#fff')}x.globalAlpha=1;
+ for(let i=0;i<7;i++){x.globalAlpha=.4;E(x,(h(i+300)*84+Math.sin(t*.6+i*2)*5+84)%84,(h(i+320)*86+t*11)%86,1.5,1.5,'#fff')}x.globalAlpha=1;
  // иней по углам стекла
  for(const [cx,cy,mx,my] of [[0,0,1,1],[84,0,-1,1],[0,86,1,-1],[84,86,-1,-1]])for(let i=0;i<60;i++){const q=h(i+cx+cy)*1.57,r=h(i+200)**2*17;R(cx+mx*Math.cos(q)*r,cy+my*Math.sin(q)*r,.8,.8,'rgba(238,248,255,.75)')}
  x.setTransform(1,0,0,1,0,0);
  g.save();g.imageSmoothingEnabled=false;R2(g,78,10,48,48,'#8a5c78');R2(g,80,12,44,45,'#c28aa4');g.drawImage(cityCv,81,13,42,43);
  g.restore()}
 const R2=(g,a,b,w,h,c)=>B(g,a,b,w,h,c);
+// мягкие блики гирлянды и лёгкое затемнение по краям комнаты
+function roomGlow(g,t){g.save();g.globalCompositeOperation='lighter';
+ [[14,16,'255,190,90'],[46,11,'255,110,150'],[82,15,'120,220,190'],[118,10,'255,210,120'],[152,17,'170,140,255']].forEach(([x,y,c],i)=>{const a=.1+.07*Math.sin(t*1.7+i*2.1),q=g.createRadialGradient(x,y,0,x,y,13);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-13,y-13,26,26)});
+ g.globalCompositeOperation='source-over';const v=g.createRadialGradient(84,90,55,84,90,128);v.addColorStop(0,'rgba(20,5,35,0)');v.addColorStop(1,'rgba(20,5,35,.42)');g.fillStyle=v;g.fillRect(0,0,168,172);g.restore()}
 // ===== Украшения над комнатой =====
 function topDecor(g,t,T){if(T<22)return;const low=T<32;
    garlandText(g,t,low);
