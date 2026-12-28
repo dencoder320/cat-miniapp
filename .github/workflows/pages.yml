@@ -28,12 +28,8 @@ jobs:
       - name: Prepare app
         run: |
           mkdir -p site
-          if [ -f karina_cat_v96.html ]; then
-            cp karina_cat_v96.html site/index.html
-          else
-            unzip -q karina-cat-miniapp.zip -d extracted
-            cp -a extracted/karina-cat-miniapp/. site/
-          fi
+          test -f karina_cat_v96.html || { echo "Upload karina_cat_v96.html to the repository root before deployment."; exit 1; }
+          cp karina_cat_v96.html site/index.html
           find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
           python3 - <<'PY'
           from pathlib import Path
