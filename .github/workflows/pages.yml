@@ -30,6 +30,7 @@ jobs:
           mkdir -p site
           unzip -q karina-cat-miniapp.zip -d extracted
           cp -a extracted/karina-cat-miniapp/. site/
+          find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
           test -f site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
