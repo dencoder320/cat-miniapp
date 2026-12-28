@@ -28,57 +28,30 @@ jobs:
       - name: Prepare app
         run: |
           mkdir -p site
-          test -f karina_cat_v96 (1).html || { echo "Upload karina_cat_v96 (1).html to the repository root before deployment."; exit 1; }
-          cp karina_cat_v96 (1).html site/index.html
-          find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
+          test -f "karina_cat_v96 (1).html" || { echo "Uploaded v96 HTML file not found."; exit 1; }
+          cp "karina_cat_v96 (1).html" site/index.html
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('site/index.html')
-          s=p.read_text(encoding='utf-8')
-
-          # Сохраняем прогресс основного прохождения на устройстве.
-          old="if(stage!==0)return; stage=1;"
-          if s.count(old)!=1: raise SystemExit('Не найден первый этап')
-          s=s.replace(old,old+" store.set('mainStage','1');",1)
-          old="const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';"
-          if s.count(old)!=1: raise SystemExit('Не найдена шкала доверия')
-          s=s.replace(old,old+" store.set('trustProgress',String(trust));",1)
-          old="if(stage!==1||trust<100)return; stage=2;"
-          if s.count(old)!=1: raise SystemExit('Не найден второй этап')
-          s=s.replace(old,old+" store.set('mainStage','2');",1)
-          restore = """let memory='';
-          // Восстанавливаем основное прохождение на этом устройстве.
-          const savedStage=Number(store.get('mainStage'))||0;
-          trust=Math.max(0,Math.min(100,Number(store.get('trustProgress'))||0));
-          if(savedStage>=1){
-           if(savedStage>=2)trust=100;
-           reveal();
-           const hearts=Math.floor(trust/20);
-           $('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(5-hearts);
-           $('bar').style.width=trust+'%';
-           if(trust>=100){action.classList.remove('hidden');action.disabled=false;action.textContent='Открыть послание';tapPrompt.classList.remove('show');}
-           if(savedStage>=2)finish();
-          }"""
-          if s.count("let memory='';")!=1: raise SystemExit('Не найден блок памяти')
-          s=s.replace("let memory='';",restore,1)
-
-          # Подключаем Telegram Web Apps SDK и сообщаем Telegram, что приложение готово.
-          sdk='<script src="https://telegram.org/js/telegram-web-app.js"></script>'
-          if 'telegram-web-app.js' not in s:
-           if '</head>' not in s: raise SystemExit('Не найден </head>')
-           s=s.replace('</head>',sdk+'\n</head>',1)
-          init="""<script>
+          p = Path("site/index.html")
+          s = p.read_text(encoding="utf-8")
+          sdk = '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
+          if "telegram-web-app.js" not in s:
+              if "</head>" not in s:
+                  raise SystemExit("HTML has no closing head tag")
+              s = s.replace("</head>", sdk + "\\n</head>", 1)
+          init = """<script>
           if (window.Telegram?.WebApp) {
             window.Telegram.WebApp.ready();
             window.Telegram.WebApp.expand();
           }
           </script>"""
-          if 'Telegram.WebApp.ready()' not in s:
-           if '</body>' not in s: raise SystemExit('Не найден </body>')
-           s=s.replace('</body>',init+'\n</body>',1)
-          p.write_text(s,encoding='utf-8')
+          if "Telegram.WebApp.ready()" not in s:
+              if "</body>" not in s:
+                  raise SystemExit("HTML has no closing body tag")
+              s = s.replace("</body>", init + "\\n</body>", 1)
+          p.write_text(s, encoding="utf-8")
           PY
-          test -f site/index.html
+          test -s site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
