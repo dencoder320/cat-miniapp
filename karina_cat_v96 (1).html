@@ -269,7 +269,7 @@ body:has(.modal.tree) .steam{bottom:auto;top:calc(8px + env(safe-area-inset-top,
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="content" aria-live="polite">
     <div class="eyebrow" id="eyebrow">МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ</div>
-    <h1 id="title">У меня есть для тебя сюрприз</h1>
+    <h1 id="title">ты вернулась? Ураааа</h1>
     <p class="hint" id="hint">Кажется, здесь кто-то хочет с тобой познакомиться…</p>
     <div class="cat-wrap" id="catWrap" role="button" tabindex="0" aria-label="Нажми на котика">
       <canvas id="cat" width="32" height="32"></canvas>
@@ -630,11 +630,12 @@ let memory='';
 // Приветствие по времени суток и узнавание при возвращении.
 (()=>{
  const h=new Date().getHours(), hi=h>=5&&h<12?'Доброе утро':h<18&&h>=12?'Добрый день':h>=18&&h<23?'Добрый вечер':'Не засиживайся';
- eyebrow.textContent='ты вернулась? Ураааа';
+ eyebrow.textContent='МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ';
+ title.textContent='ты вернулась? Ураааа';
  if(store.get('visited')){const n=store.get('catName')||'Котик',gap=(Date.now()-(+store.get('lastVisit')||Date.now()))/36e5;
   const gifts=['пёрышко','блестящий фантик','еловую шишку','красную ниточку','пуговку'],gift=gifts[Math.random()*gifts.length|0];
   const [head,text]=gap>48?[n+' очень скучал','Он ждал тебя у окошка и теперь не отойдёт ни на шаг.']:gap<1?[n+': уже снова ты?','Как хорошо! Он только-только о тебе думал.']:h>=23||h<7?[n+' сладко спал','Проснулся, потому что услышал тебя.']:[n+' принёс подарок','Смотри, он раздобыл для тебя '+gift+'.'];
-  title.textContent=head;hint.textContent=text;memory=text;}
+  hint.textContent=text;memory=text;}
  store.set('lastVisit',Date.now());
  $('name').value=store.get('catName')||'';
 })();
