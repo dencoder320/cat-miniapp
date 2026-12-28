@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#100d20" />
-<title>Маленький мир для Карины</title>
+<title>Карина, это твой маленький мир</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
@@ -268,9 +268,9 @@ body:has(.modal.tree) .steam{bottom:auto;top:calc(8px + env(safe-area-inset-top,
   <button id="treeBtn" class="hidden" type="button" aria-label="Нарядить ёлку"><canvas width="40" height="44"></canvas><span>Ёлка</span></button>
   <canvas id="sky" aria-hidden="true"></canvas>
   <section class="content" aria-live="polite">
-    <div class="eyebrow" id="eyebrow">МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ</div>
-    <h1 id="title">ты вернулась? Ураааа</h1>
-    <p class="hint" id="hint">Кажется, здесь кто-то хочет с тобой познакомиться…</p>
+    <div class="eyebrow" id="eyebrow">КАРИНА, ЭТОТ МИР ДЛЯ ТЕБЯ</div>
+    <h1 id="title">Карина, ты вернулась? Ураааа</h1>
+    <p class="hint" id="hint">Карина, кажется, здесь кто-то очень хочет с тобой познакомиться…</p>
     <div class="cat-wrap" id="catWrap" role="button" tabindex="0" aria-label="Нажми на котика">
       <canvas id="cat" width="32" height="32"></canvas>
       <div class="purr-note" id="purrNote">мр-р-р…</div>
@@ -395,8 +395,8 @@ requestAnimationFrame(animate);
 
 function reveal(){
  if(stage!==0)return; stage=1;
- title.textContent='Кажется, он выбрал именно тебя';
- hint.textContent='Он ждёт знакомства. Нажми прямо на котика!';
+ title.textContent='Карина, кажется, он выбрал именно тебя';
+ hint.textContent='Карина, он немного волнуется. Познакомься с ним — нажми на котика!';
  tapPrompt.classList.add('show');
  
  catWrap.classList.add('awake');
@@ -483,7 +483,7 @@ function playPurr(){
 const $=id=>document.getElementById(id);
 const zones={
  ear:['За ушком… он зажмурился от счастья.','мр-р-р ♥',9],
- head:['Он подставляет макушку под ладонь.','мурр…',7],
+ head:['Карина, он подставляет макушку под твою ладонь.','мурр…',7],
  chin:['Подбородочек! Это его любимое место.','мр-р-р-р ♥',10],
  belly:['Животик? Хитрец ловит тебя лапками!','кусь!',4],
  tail:['Хвост трогать не очень любит… но тебе можно.','мяу?!',2]};
@@ -503,7 +503,7 @@ function addTrust(n){
 }
 function showZone(){ found(zone);
  const [text,sound]=zones[zone];
- hint.textContent=trust>=100?'Он тебе полностью доверяет. Открывай послание!':text;
+ hint.textContent=trust>=100?'Карина, он тебе полностью доверяет. Открывай послание!':text;
  purrNote.textContent=sound;
  if(zone==='belly')setReaction('playful'); if(zone==='tail')setReaction('curious'); if(zone==='ear')setReaction('bliss');
 }
@@ -561,7 +561,7 @@ function petCat(){
  purrNote.classList.add('show');
  playPurr();
  purrTimer=setTimeout(()=>catWrap.classList.remove('purring'),4200);
- const lines={shy:'Он немного смутился, но ему приятно…',curious:'Ой, кажется, он заинтересовался тобой!',bliss:'Вот это да… кажется, он совсем растаял от нежности.',playful:'А теперь он игриво подмигнул тебе!',stretch:'Потянулся от удовольствия. Кажется, ему очень уютно!'};
+ const lines={shy:'Он немного смутился, но ему приятно…',curious:'Карина, кажется, ты его очень заинтересовала!',bliss:'Карина, от твоей нежности он совсем растаял.',playful:'Карина, смотри — он игриво подмигнул именно тебе!',stretch:'Карина, рядом с тобой ему так уютно, что он потянулся от удовольствия.'};
  addTrust(zones[zone][2]); showZone();
 }
 // Every so often the cat curls its tail into a cozy resting pose.
@@ -623,7 +623,7 @@ catWrap.addEventListener('keydown',e=>{
 
 
 // ↓↓↓ Здесь можно написать свои пожелания ↓↓↓
-const WISHES=['Пусть новый год будет добрым и щедрым на радости.','Счастья, здоровья и тёплых вечеров в новом году!','Пусть мечты сбываются, а чудеса случаются.','С Новым годом! Пусть в доме всегда будет уютно.','Пусть новый год принесёт много поводов улыбаться.','Ярких впечатлений и спокойствия на душе!'];
+const WISHES=['Карина, пусть новый год будет добрым и щедрым на радости.','Карина, желаю тебе счастья, здоровья и тёплых вечеров!','Пусть, Карина, твои мечты сбываются, а чудеса случаются.','С Новым годом, Карина! Пусть дома всегда будет уютно.','Карина, пусть новый год принесёт тебе много поводов улыбаться.','Пусть у тебя, Карина, будет больше ярких впечатлений и спокойствия на душе!'];
 let napUntil=0;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let memory='';
@@ -841,7 +841,7 @@ setInterval(()=>{
  for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='heart-pop';h.textContent='♥';h.style.left=Math.random()*90+'%';h.style.top=30+Math.random()*60+'%';h.style.setProperty('--drift','0px');catWrap.appendChild(h);setTimeout(()=>h.remove(),1200)},i*160);
 },500);
 function bed(){px(6,40,36,6,'#8f6bd8');px(9,39,30,2,'#b99cf0');px(6,45,36,1,'#5d438f');for(let x=10;x<40;x+=6){px(x,42,2,2,'#ffd0e8')}}
-function sleepNow(now){found('sleep');napUntil=now+9000;tailCurlUntil=napUntil;catWrap.classList.add('sleeping');hint.textContent='Свернулся на пледике и тихо сопит. z-z-z';}
+function sleepNow(now){found('sleep');napUntil=now+9000;tailCurlUntil=napUntil;catWrap.classList.add('sleeping');hint.textContent='Карина, он свернулся на пледике и спокойно сопит рядом с тобой. z-z-z';}
 // Вид со спины: окно, луна и хвост.
 function drawWindow(t){
  ctx.clearRect(0,0,48,48);px(3,1,42,40,'#8a5c78');px(5,3,38,36,'#1f1743');px(5,27,38,12,'#43305f');
