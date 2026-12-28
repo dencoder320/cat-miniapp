@@ -31,20 +31,30 @@ jobs:
           unzip -q karina-cat-miniapp.zip -d extracted
           cp -a extracted/karina-cat-miniapp/. site/
           find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
+          echo '--- ROOM LAYOUT DIAGNOSTICS ---'
+          grep -nEi 'canvas|room|комнат|scene|сцена|viewport|aspect-ratio|100vh|game' site/index.html | head -100 || true
+          echo '--- HTML STYLE BLOCKS ---'
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('site/index.html').read_text(encoding='utf-8')
+          for i,m in enumerate(re.finditer(r'<style[^>]*>(.*?)</style>',s,re.S|re.I),1):
+              print(f'--- STYLE {i} ---')
+              print(m.group(1)[:14000])
+          PY
           python3 - <<'PY'
           from pathlib import Path
           p = Path('site/index.html')
           s = p.read_text(encoding='utf-8')
           patches = [
-              ("if(stage!==0)return; stage=1;\n title.textContent=", "if(stage!==0)return; stage=1;\n store.set('mainStage','1');\n title.textContent="),
-              ("const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';", "const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';\n store.set('trustProgress',String(trust));"),
+              ("if(stage!==0)return; stage=1;\\n title.textContent=", "if(stage!==0)return; stage=1;\\n store.set('mainStage','1');\\n title.textContent="),
+              ("const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';", "const h=Math.floor(trust/20); $('hearts').textContent='♥'.repeat(h)+'♡'.repeat(5-h); $('bar').style.width=trust+'%';\\n store.set('trustProgress',String(trust));"),
               ("if(stage!==1||trust<100)return; stage=2; setTimeout(()=>{if(stage===2)backCat.classList.remove('hidden')},1800);", "if(stage!==1||trust<100)return; stage=2; store.set('mainStage','2'); setTimeout(()=>{if(stage===2)backCat.classList.remove('hidden')},1800);"),
-              ("let memory='';", "let memory='';\n// Восстанавливаем основное прохождение на этом устройстве.\nconst savedStage=Number(store.get('mainStage'))||0;\ntrust=Math.max(0,Math.min(100,Number(store.get('trustProgress'))||0));\nif(savedStage>=1){\n if(savedStage>=2)trust=100;\n reveal();\n const hearts=Math.floor(trust/20);\n $('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(5-hearts);\n $('bar').style.width=trust+'%';\n if(trust>=100){action.classList.remove('hidden');action.disabled=false;action.textContent='Открыть послание';tapPrompt.classList.remove('show');}\n if(savedStage>=2)finish();\n}")
+              ("let memory='';", "let memory='';\\n// Восстанавливаем основное прохождение на этом устройстве.\\nconst savedStage=Number(store.get('mainStage'))||0;\\ntrust=Math.max(0,Math.min(100,Number(store.get('trustProgress'))||0));\\nif(savedStage>=1){\\n if(savedStage>=2)trust=100;\\n reveal();\\n const hearts=Math.floor(trust/20);\\n $('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(5-hearts);\\n $('bar').style.width=trust+'%';\\n if(trust>=100){action.classList.remove('hidden');action.disabled=false;action.textContent='Открыть послание';tapPrompt.classList.remove('show');}\\n if(savedStage>=2)finish();\\n}")
           ]
           for old, new in patches:
-              count = s.count(old)
-              if count != 1:
-                  raise SystemExit(f'Expected one match, found {count}: {old[:70]!r}')
+              if s.count(old) != 1:
+                  raise SystemExit(f'Expected one match, found {s.count(old)}: {old[:70]!r}')
               s = s.replace(old, new, 1)
           p.write_text(s, encoding='utf-8')
           PY
