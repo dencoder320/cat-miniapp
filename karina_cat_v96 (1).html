@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#100d20" />
 <title>Маленький мир для Карины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; --night:#100d20; --lav:#cbb8ff; --pink:#ffb6dc; }
   * { box-sizing:border-box; }
-  html,body { margin:0; width:100%; height:100%; min-height:100%; background:var(--night); color:#fff; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  html,body { margin:0; width:100%; height:100%; min-height:100%; background:var(--night); color:#fff; font-family:'Comfortaa',system-ui,sans-serif; }
+  h1 { font-family:'Marck Script','Comfortaa',cursive; font-weight:400; letter-spacing:0; }
   body { height:100svh; min-height:100svh; overflow:hidden; overscroll-behavior:none; }
   .scene { position:relative; height:100svh; min-height:100svh; display:grid; place-items:center; isolation:isolate; overflow:hidden;
     background:radial-gradient(ellipse at 50% 78%, #30233f 0%, #1b172c 43%, #100d20 82%); }
@@ -1687,9 +1691,10 @@ function catHead(g,x,y,t){
  const k=lidQ;
  for(const m of [-1,1]){const e=x+m*8;
   const P=(a,b,w,h,c)=>B(g,a,b,w,h,c);
-  if(eyeHappy){for(let u=-5;u<=5;u++)P(e+u,y+Math.round(u*u/9)-1,1,2,'#5a2a20')}
+  if(k>=0.95){B(g,e-6,y+1,12,2,'#5a2a20');B(g,e-5,y+2,10,1,'#f3a64e')}
+  else if(eyeHappy){for(let u=-5;u<=5;u++)P(e+u,y+Math.round(u*u/9)-1,1,2,'#5a2a20')}
   else almondEye(P,e,y+1,m,eyeCross?-m*eyeCross:eyeGX,eyeGY);
-  if(k>0){const h=Math.round(k*10);B(g,e-6,y-4,12,h,'#f3a64e');B(g,e-5,y-4+Math.min(h,7),10,1,'#5a2a20')}
+  if(k>0&&k<0.95){const h=Math.round(k*10);B(g,e-6,y-4,12,h,'#f3a64e');B(g,e-5,y-4+Math.min(h,7),10,1,'#5a2a20')}
   E(g,x+m*13,y+8,4,2,'#ff7f8e55')}
  T(g,[[x-3,y+5],[x+3,y+5],[x,y+8]],'#e07c88');B(g,x,y+8,1,2,'#78404a');B(g,x-1,y+5,2,1,'#ffc0c8');for(const m of [-1,1])for(const [a,b] of [[5,8],[7,9],[5,10]])B(g,x+m*a,y+b,1,1,'#c98a5a');for(const [a,b] of [[-4,9],[-3,10],[-2,10],[-1,10],[1,10],[2,10],[3,10],[4,9]])B(g,x+a,y+b,1,1,'#78404a');
  drawAcc(g,x,y);
