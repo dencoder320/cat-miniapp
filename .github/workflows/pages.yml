@@ -28,8 +28,8 @@ jobs:
       - name: Prepare app
         run: |
           mkdir -p site
-          test -f "karina_cat_v96 (1).html" || { echo "Uploaded v96 HTML file not found."; exit 1; }
-          cp "karina_cat_v96 (1).html" site/index.html
+          test -f "index.html" || { echo "Current index.html not found."; exit 1; }
+          cp index.html site/index.html
           python3 - <<'PY'
           from pathlib import Path
           p = Path("site/index.html")
