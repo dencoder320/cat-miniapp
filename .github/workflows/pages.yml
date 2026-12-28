@@ -25,11 +25,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Extract app
+      - name: Prepare app
         run: |
           mkdir -p site
-          unzip -q karina-cat-miniapp.zip -d extracted
-          cp -a extracted/karina-cat-miniapp/. site/
+          if [ -f karina_cat_v96.html ]; then
+            cp karina_cat_v96.html site/index.html
+          else
+            unzip -q karina-cat-miniapp.zip -d extracted
+            cp -a extracted/karina-cat-miniapp/. site/
+          fi
           find site -type f -name '*.html' -exec sed -i 's/Маленький мир для Карины/Новогоднее приключение/g' {} +
           python3 - <<'PY'
           from pathlib import Path
@@ -62,6 +66,20 @@ jobs:
           if s.count("let memory='';")!=1: raise SystemExit('Не найден блок памяти')
           s=s.replace("let memory='';",restore,1)
 
+          # Подключаем Telegram Web Apps SDK и сообщаем Telegram, что приложение готово.
+          sdk='<script src="https://telegram.org/js/telegram-web-app.js"></script>'
+          if 'telegram-web-app.js' not in s:
+           if '</head>' not in s: raise SystemExit('Не найден </head>')
+           s=s.replace('</head>',sdk+'\n</head>',1)
+          init="""<script>
+          if (window.Telegram?.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+          }
+          </script>"""
+          if 'Telegram.WebApp.ready()' not in s:
+           if '</body>' not in s: raise SystemExit('Не найден </body>')
+           s=s.replace('</body>',init+'\n</body>',1)
           p.write_text(s,encoding='utf-8')
           PY
           test -f site/index.html
