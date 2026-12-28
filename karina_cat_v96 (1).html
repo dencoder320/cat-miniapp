@@ -257,6 +257,68 @@ body:has(.modal.tree) .steam{bottom:auto;top:calc(8px + env(safe-area-inset-top,
 .button:not(#backCat):not(#_):not(#_):not(#_),#tools button:not(#_):not(#_):not(#_),#achBtn#achBtn#achBtn,#wearBtn#wearBtn#wearBtn,#mute#mute#mute{background:transparent!important;box-shadow:none!important}
 .goback:not(#_):not(#_):not(#_):not(#_),#backCat#backCat#backCat{background:linear-gradient(180deg,#e2607c,#b02e50 55%,#7e1c3a)!important}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style id="unified-ui-polish">
+  :root { --ui-font: 'Comfortaa', system-ui, sans-serif; --ui-lilac:#cbb8ff; --ui-pink:#ffb6dc; }
+  html, body, body *, button, input, textarea, select, a, .letter, .abook h2 {
+    font-family: var(--ui-font) !important;
+  }
+  button, .modal a, .task button, .gift button, .abook button {
+    font-family: var(--ui-font) !important;
+    font-weight: 600;
+    letter-spacing: .015em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .content > .button#action {
+    min-width: min( min(88vw, 330px), 100%);
+    min-height: 52px;
+    padding: 14px 26px;
+    border: 1px solid rgba(255,230,250,.8) !important;
+    border-radius: 18px !important;
+    color: #fff !important;
+    background: linear-gradient(135deg,#bd83d9 0%,#9668c4 48%,#7753a8 100%) !important;
+    box-shadow: 0 5px 0 #493365, 0 10px 24px #c69aff38, inset 0 1px 0 #ffffff66 !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .025em;
+    text-shadow: 0 1px 2px #38204466;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .content > .button#action:hover { filter: brightness(1.09); transform: translateY(-2px); }
+  .content > .button#action:active {
+    transform: translateY(2px) scale(.985);
+    box-shadow: 0 2px 0 #493365, 0 5px 12px #c69aff2c !important;
+  }
+  #tools button {
+    font-family: var(--ui-font) !important;
+    border: 1px solid #d9b8ff !important;
+    border-radius: 15px !important;
+    background: linear-gradient(155deg,#654783,#3c2a59) !important;
+    box-shadow: 0 3px 0 #241832, 0 5px 12px #09071166, inset 0 1px 0 #ffffff30 !important;
+    transition: transform .16s ease, filter .16s ease, background .16s ease;
+  }
+  #tools button:hover { filter: brightness(1.16); transform: translateY(-2px); }
+  #tools button:active { transform: translateY(1px) scale(.96); }
+  #mute, #taskBtn, #achBtn, #treeBtn {
+    font-family: var(--ui-font) !important;
+    font-weight: 600;
+    border-radius: 14px !important;
+  }
+  .modal button, .modal a, .task button, .gift button, .abook>button, .abook .nav button {
+    border-radius: 14px !important;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #ffe6fa !important;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, .content > .button#action { transition: none !important; }
+  }
+</style>
+
 </head>
 <body>
 <main class="scene">
