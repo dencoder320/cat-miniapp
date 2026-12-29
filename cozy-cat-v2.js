@@ -306,3 +306,74 @@
   },{passive:true});
   cat.addEventListener('pointercancel',()=>cat.classList.remove('cozy-touch'),{passive:true});
 })();
+
+
+/* Ambient life: drifting fireflies and rare shooting stars around the room. */
+(() => {
+  'use strict';
+  const scene=document.querySelector('.scene');
+  if(!scene)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const style=document.createElement('style');
+  style.textContent=`
+    .cozy-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+    .cozy-firefly{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9ad;
+      box-shadow:0 0 7px 2px #f8d78a88;opacity:0;
+      animation:cozyDrift var(--duration) ease-in-out var(--delay) infinite alternate}
+    .cozy-firefly.pink{background:#ffc6e5;box-shadow:0 0 8px 2px #f4a8d788}
+    .cozy-meteor{position:absolute;top:var(--top);left:-15%;width:68px;height:1px;
+      background:linear-gradient(90deg,transparent,#fff8d8,transparent);
+      filter:drop-shadow(0 0 4px #ffe9ad);opacity:0;transform:rotate(22deg);
+      animation:cozyMeteor 1.15s ease-out forwards}
+    @keyframes cozyDrift{
+      0%{opacity:.08;transform:translate(0,0) scale(.65)}
+      45%{opacity:.8}
+      100%{opacity:.22;transform:translate(var(--dx),var(--dy)) scale(1.25)}
+    }
+    @keyframes cozyMeteor{
+      0%{opacity:0;transform:translate(0,0) rotate(22deg)}
+      12%{opacity:.9}
+      100%{opacity:0;transform:translate(135vw,34vh) rotate(22deg)}
+    }
+    @media(prefers-reduced-motion:reduce){.cozy-firefly,.cozy-meteor{animation:none!important;display:none!important}}
+  `;
+  document.head.appendChild(style);
+  const layer=document.createElement('div');
+  layer.className='cozy-atmosphere';
+  layer.setAttribute('aria-hidden','true');
+  scene.insertBefore(layer,scene.firstChild);
+  for(let i=0;i<9;i++){
+    const dot=document.createElement('i');
+    dot.className='cozy-firefly'+(i%4===0?' pink':'');
+    dot.style.left=(7+((i*37)%87))+'%';
+    dot.style.top=(13+((i*29)%72))+'%';
+    dot.style.setProperty('--dx',((i%2?1:-1)*(12+(i*7)%28))+'px');
+    dot.style.setProperty('--dy',(-10-(i*11)%34)+'px');
+    dot.style.setProperty('--duration',(4.5+(i%4)*1.7)+'s');
+    dot.style.setProperty('--delay',(-i*.83)+'s');
+    layer.appendChild(dot);
+  }
+  let meteorTimer=0;
+  const scheduleMeteor=()=>{
+    if(reduced.matches||document.hidden)return;
+    meteorTimer=window.setTimeout(()=>{
+      if(!reduced.matches&&!document.hidden){
+        const meteor=document.createElement('i');
+        meteor.className='cozy-meteor';
+        meteor.style.setProperty('--top',(8+Math.random()*34)+'%');
+        layer.appendChild(meteor);
+        meteor.addEventListener('animationend',()=>meteor.remove(),{once:true});
+      }
+      scheduleMeteor();
+    },18000+Math.random()*18000);
+  };
+  scheduleMeteor();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){clearTimeout(meteorTimer);}
+    else scheduleMeteor();
+  });
+  reduced.addEventListener?.('change',()=>{
+    if(reduced.matches)clearTimeout(meteorTimer);
+    else scheduleMeteor();
+  });
+})();
