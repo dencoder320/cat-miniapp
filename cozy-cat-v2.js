@@ -178,3 +178,131 @@
     resetLookAt=0;
   },250);
 })();
+
+
+/* Cozy Cat animation polish: soft aura, orbiting glints and tactile feedback. */
+(() => {
+  'use strict';
+  const cat = document.getElementById('catWrap');
+  if (!cat) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .cat-wrap.awake { isolation:isolate; }
+    .cat-wrap.awake::before {
+      content:""; position:absolute; z-index:-1; pointer-events:none;
+      inset:5%; border-radius:48%;
+      background:radial-gradient(ellipse at 50% 58%,#ffd6a51c 0%,#e9a8ff12 42%,transparent 72%);
+      filter:blur(8px); opacity:.55;
+      animation:cozyAura 5.8s ease-in-out infinite;
+    }
+    .cat-wrap.cozy-touch::before { animation-duration:1.15s; opacity:.95; }
+    .cozy-orbit { position:absolute; z-index:4; inset:-5%; pointer-events:none; overflow:visible; }
+    .cozy-orbit i {
+      position:absolute; left:var(--x); top:var(--y); width:6px; height:6px;
+      background:#fff0bd; border-radius:1px;
+      box-shadow:0 0 8px 2px #ffd9a088;
+      opacity:0; transform:scale(.45) rotate(45deg);
+      animation:cozyGlint var(--duration) ease-in-out var(--delay) infinite;
+    }
+    .cozy-orbit i:nth-child(2n) { width:4px;height:4px;background:#ffc6e5;box-shadow:0 0 8px 2px #f4a8d788; }
+    .cozy-spark {
+      position:absolute; z-index:6; width:5px;height:5px; border-radius:1px;
+      pointer-events:none; background:#fff0bd; box-shadow:0 0 10px 3px #ffd9a088;
+      animation:cozyBurst .72s cubic-bezier(.16,.7,.25,1) forwards;
+    }
+    .cozy-spark.pink { background:#ffc6e5;box-shadow:0 0 10px 3px #f4a8d788; }
+    #cozyQuestBtn { transition:transform .22s ease,filter .22s ease,box-shadow .22s ease; }
+    #cozyQuestBtn:hover { transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px #09061199; }
+    #cozyQuestBtn:active { transform:translateY(1px) scale(.97); }
+    .cq-card { animation:cozyPanelIn .42s cubic-bezier(.18,.82,.22,1) both; }
+    .cq-task { animation:cozyTaskIn .38s cubic-bezier(.18,.82,.22,1) both; }
+    .cq-task:nth-child(2) { animation-delay:45ms; }
+    .cq-task:nth-child(3) { animation-delay:90ms; }
+    .cq-task:nth-child(4) { animation-delay:135ms; }
+    .cq-task.done .cq-icon { animation:cozyDone .48s cubic-bezier(.2,1.5,.4,1) both; }
+    #tools button { transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s; }
+    #tools button:hover { transform:translateY(-3px) rotate(-5deg);filter:brightness(1.2); }
+    #tools button:active { transform:translateY(1px) scale(.91); }
+    @keyframes cozyAura {
+      0%,100% { transform:scale(.94);opacity:.38; }
+      50% { transform:scale(1.08);opacity:.82; }
+    }
+    @keyframes cozyGlint {
+      0%,100% { opacity:0;transform:translateY(5px) scale(.45) rotate(45deg); }
+      35%,65% { opacity:.9;transform:translateY(-5px) scale(1) rotate(135deg); }
+    }
+    @keyframes cozyBurst {
+      0% { opacity:0;transform:translate(0,0) scale(.35) rotate(0); }
+      20% { opacity:1; }
+      100% { opacity:0;transform:translate(var(--dx),var(--dy)) scale(0) rotate(150deg); }
+    }
+    @keyframes cozyPanelIn {
+      from { opacity:0;transform:translateY(14px) scale(.96); }
+      to { opacity:1;transform:translateY(0) scale(1); }
+    }
+    @keyframes cozyTaskIn {
+      from { opacity:0;transform:translateY(8px); }
+      to { opacity:1;transform:translateY(0); }
+    }
+    @keyframes cozyDone {
+      0% { transform:scale(.7) rotate(-10deg); }
+      65% { transform:scale(1.18) rotate(7deg); }
+      100% { transform:scale(1) rotate(0); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .cat-wrap.awake::before,.cozy-orbit i,.cozy-spark,.cq-card,.cq-task,.cq-task.done .cq-icon {
+        animation:none!important;
+      }
+      #cozyQuestBtn,#tools button { transition:none!important; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const orbit = document.createElement('span');
+  orbit.className = 'cozy-orbit';
+  orbit.setAttribute('aria-hidden','true');
+  for (let i=0;i<6;i++) {
+    const glint=document.createElement('i');
+    const angle=(Math.PI*2*i)/6;
+    glint.style.setProperty('--x',(50+Math.cos(angle)*43)+'%');
+    glint.style.setProperty('--y',(50+Math.sin(angle)*43)+'%');
+    glint.style.setProperty('--duration',(2.8+(i%3)*.65)+'s');
+    glint.style.setProperty('--delay',(-i*.47)+'s');
+    orbit.appendChild(glint);
+  }
+  cat.appendChild(orbit);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const burst = (x,y) => {
+    if (reduced.matches) return;
+    const rect=cat.getBoundingClientRect();
+    const px=Math.max(0,Math.min(rect.width,x-rect.left));
+    const py=Math.max(0,Math.min(rect.height,y-rect.top));
+    for(let i=0;i<7;i++){
+      const a=(Math.PI*2*i)/7+(Math.random()-.5)*.24;
+      const distance=18+Math.random()*18;
+      const spark=document.createElement('span');
+      spark.className='cozy-spark'+(i%3===0?' pink':'');
+      spark.style.left=px+'px'; spark.style.top=py+'px';
+      spark.style.setProperty('--dx',(Math.cos(a)*distance)+'px');
+      spark.style.setProperty('--dy',(Math.sin(a)*distance-8)+'px');
+      cat.appendChild(spark);
+      spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+    }
+  };
+
+  let touchTimer=0;
+  cat.addEventListener('pointerdown',e=>{
+    if (reduced.matches) return;
+    cat.classList.add('cozy-touch');
+    clearTimeout(touchTimer);
+    touchTimer=setTimeout(()=>cat.classList.remove('cozy-touch'),620);
+    burst(e.clientX,e.clientY);
+  },{passive:true});
+  cat.addEventListener('pointerup',()=> {
+    clearTimeout(touchTimer);
+    touchTimer=setTimeout(()=>cat.classList.remove('cozy-touch'),220);
+  },{passive:true});
+  cat.addEventListener('pointercancel',()=>cat.classList.remove('cozy-touch'),{passive:true});
+})();
