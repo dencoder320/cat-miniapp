@@ -2317,13 +2317,62 @@ function part(buf,shapes,{base,shade,light,line,depth=2,tex}){
    buf.set(x,y,(tex&&tex(x,y,c))||c)}
   else if(line&&(at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)))buf.set(x,y,line)}}
 function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:true});
- const S=(a,b)=>{const u=Math.max(0,Math.min(1,(e-a)/(b-a)));return u*u*(3-2*u)};
- const walk=S(0,1.3),away=S(8.3,HOLD_END),crouch=S(1.3,2.1)-S(2.2,3.3)+S(7,7.9)-S(8,8.4),lift=S(2.2,3.3)-S(7,7.9);
- const moving=(e<1.3||e>8.4),step=moving?Math.sin(e*11)*3:0,sway=Math.sin(t*2.2)*1.6*(e>3.3&&e<7?1:0);
- const px=140-66*walk+66*away+sway,br=Math.sin(t*1.8)*.6,hip=114+crouch*22-Math.abs(step)*.3,sh=hip-34+br*.5,hy=sh-12+br*.3;
- const tilt=lift*.16+Math.sin(t*.7)*.02,sw=Math.round(Math.sin(t*2.4)-step*.4),blink=t%3.7<.16;
- const catX=78+(px+4-78)*lift,catY=144+(sh+30+br*.4-144)*lift,cw=44-8*lift;
- const X=Math.round(px*GS),SH=Math.round(sh*GS),HIP=Math.round(hip*GS),HY=Math.round(hy*GS),FL=Math.round(146*GS);
+ const S=(a,b)=>{
+  const u=Math.max(0,Math.min(1,(e-a)/(b-a)));
+  return u*u*(3-2*u);
+ };
+
+ const walk=S(0,1.3);
+ const away=S(8.3,HOLD_END);
+
+ const crouch=
+  S(1.25,2.15)
+  -S(2.35,3.35)
+  +S(6.95,7.85)
+  -S(7.95,8.45);
+
+ const lift=S(2.3,3.35)-S(6.95,7.9);
+
+ const moving=(e<1.3||e>8.4);
+ const step=moving?Math.sin(e*10.5)*2.6:0;
+
+ const sway=
+  Math.sin(t*2.05)*1.35*(e>3.35&&e<6.95?1:0)
+  +Math.sin(t*1.25)*.35*lift;
+
+ const px=140-66*walk+66*away+sway;
+
+ const br=
+  Math.sin(t*1.8)*.55
+  +Math.sin(t*1.35)*.25*lift;
+
+ const hip=114+crouch*22-Math.abs(step)*.3-lift*.8;
+ const sh=hip-34+br*.5+Math.sin(t*1.6)*.25*lift;
+ const hy=sh-12+br*.3;
+
+ const tilt=lift*.16+crouch*.025+Math.sin(t*.7)*.02;
+
+ const sw=Math.round(
+  Math.sin(t*2.4)-step*.4+Math.sin(t*1.8)*.15*lift
+ );
+
+ const blink=t%3.7<.16;
+
+ const catX=
+  78+(px+4-78)*lift
+  +Math.sin(t*1.35)*.35*lift;
+
+ const catY=
+  144+(sh+30+br*.4-144)*lift
+  +Math.sin(t*2.2)*.55*lift;
+
+ const cw=44-8*lift;
+
+ const X=Math.round(px*GS),
+       SH=Math.round(sh*GS),
+       HIP=Math.round(hip*GS),
+       HY=Math.round(hy*GS),
+       FL=Math.round(146*GS);
  const flush=buf=>{const d=lc.createImageData(GW,GH),p=d.data,f=.2+.04*Math.sin(t*7)+.03*Math.sin(t*11);
   for(const[k,c]of buf.m){const u=(k%GW-X+27)/54;let[r,g,b]=rgb(c);
    const mix=(q,a)=>{r+=(q[0]-r)*a;g+=(q[1]-g)*a;b+=(q[2]-b)*a};
