@@ -7,7 +7,7 @@
   if (!cat || !root) return;
 
   const style = document.createElement('style');
-  style.textContent = \`
+  style.textContent = `
     #questHud,#questPanel,#winterCountdown{display:none!important}
     #cozyQuestBtn{position:absolute;z-index:12;right:10px;top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #f6d58a;border-radius:999px;background:linear-gradient(145deg,#54304fef,#251c40f5);color:#fff7e8;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 5px 18px #09061188;cursor:pointer}
     #cozyQuestBtn .cq-dot{width:8px;height:8px;border-radius:50%;background:#ffcf72;box-shadow:0 0 9px #ffcf72}
@@ -25,7 +25,7 @@
     .cq-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.cq-reward{font-size:11px;color:#e8d8e9;line-height:1.4}.cq-claim{flex:none;padding:11px 14px;border:1px solid #ffe4a0;border-radius:12px;background:linear-gradient(180deg,#e6a84e,#a85c3d);color:#29192a;font-weight:800}.cq-claim:disabled{opacity:.42;filter:grayscale(.7)}
     .cq-reset{margin:12px 0 0;color:#aa98b5;font-size:10px;text-align:center}
     @media(max-width:380px){.cq-card{padding:16px}.cq-title{font-size:21px}.cq-task{grid-template-columns:34px 1fr auto;gap:8px;padding:9px}.cq-icon{width:32px;height:32px}}
-  \`;
+  `;
   document.head.appendChild(style);
 
   const button = document.createElement('button');
@@ -37,14 +37,14 @@
   const overlay = document.createElement('div');
   overlay.id = 'cozyQuestOverlay';
   overlay.hidden = true;
-  overlay.innerHTML = \`
+  overlay.innerHTML = `
     <section class="cq-card" role="dialog" aria-modal="true" aria-labelledby="cqTitle">
       <div class="cq-head"><div><div class="cq-kicker">Маленькие ежедневные ритуалы</div><h2 class="cq-title" id="cqTitle">Забота о котике ✨</h2><p class="cq-desc">Небольшие дела, от которых его день становится теплее.</p></div><button class="cq-close" type="button" aria-label="Закрыть">×</button></div>
       <div class="cq-stats"><div class="cq-stat"><b id="cqStreak">0 🔥</b><span>дней заботы подряд</span></div><div class="cq-stat"><b id="cqSnow">0 ❄️</b><span>снежинок накоплено</span></div></div>
       <div class="cq-list" id="cqList"></div>
       <div class="cq-footer"><div class="cq-reward" id="cqReward">Выполни все задания и забери подарок дня.</div><button class="cq-claim" id="cqClaim" type="button" disabled>Забрать 20 ❄️</button></div>
       <p class="cq-reset">Задания обновляются каждый день. Прогресс хранится на этом устройстве.</p>
-    </section>\`;
+    </section>`;
   document.body.appendChild(overlay);
 
   const dayKey = () => {
