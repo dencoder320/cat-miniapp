@@ -1434,6 +1434,13 @@ function openTree(){
   return false}
  // котик на полу: в коробке, у поезда, у гирлянды или рыбки
  function floorCat(g,t,now){ctxRoom=g;const hat=outfit===3||winter;
+  // Autonomous little moments: the cat occasionally notices a toy or looks around.
+  if(!fun.idleAt)fun.idleAt=now+6500;
+  if(now>=fun.idleAt&&now>fun.fish&&now>fun.look&&now>fun.box&&now>fun.horn){
+   if(Math.random()<.58){fun.fish=now+3200;say.textContent='Котик заметил рыбку и пытается поймать её лапкой.'}
+   else{fun.look=now+2600;say.textContent='Котик оглядывает комнату и прислушивается.'}
+   fun.idleAt=now+11000+Math.random()*9000;
+  }
   if(now<fun.box){const w=Math.sin(t*3)*3;for(const m of [-1,1]){T(g,[[43+m*7,136],[43+m*6+(m>0&&Math.sin(t*5)>.9?1:0),128],[43+m*1,136]],'#d87530');T(g,[[43+m*5.5,136],[43+m*5,131],[43+m*3,136]],'#f4b0a0')}
    for(let i=0;i<9;i++)E(g,51+i*.9,137-i+Math.sin(t*3+i*.3)*i*.3,2,2,i>6?'#ffd99f':'#e88b3b');return true}
   const tr=trainX(),near=tr.x>25&&tr.x<125,horn=now<fun.horn,watch=horn||near&&tr.lap%3!==1,fish=now<fun.fish,look=now<fun.look;
@@ -1448,15 +1455,12 @@ function openTree(){
   if(fish){const a=Math.sin(t*4)*3;B(g,97+a/2,74,.6,14,'#c9a9c0');E(g,97+a,91,5,3,'#63b8f0');T(g,[[101+a,91],[105+a,88],[105+a,94]],'#63b8f0');B(g,94+a,90,1,1,'#222')}
   return true}
  function roomFun(g,t,now){ctxRoom=g;
-  // Cozy winter atmosphere: rug, hearth glow, frosted window and drifting snow motes.
+  // Cozy winter atmosphere: hearth glow, frosted window and drifting snow motes.
   g.save();
   const warmth=.5+.5*Math.sin(t*1.35);
   const glow=g.createRadialGradient(91,111,2,91,111,47);
   glow.addColorStop(0,'rgba(255,174,94,'+(.16+warmth*.07)+')');glow.addColorStop(1,'rgba(255,174,94,0)');
   g.fillStyle=glow;g.fillRect(42,65,86,85);
-  // soft oval rug with woven border
-  E(g,76,137,38,10,'#33213f');E(g,76,135,35,8,'#87506f');E(g,76,134,31,6,'#bd7890');E(g,76,133,26,4,'#71466e');
-  for(let i=0;i<9;i++){B(g,51+i*6,132+(i%2)*2,2,1,'#f2c99b')}
   // window frost and a quiet aurora shimmer
   if(!curtainsClosed){g.globalAlpha=.13+.08*Math.sin(t*.7);for(let i=0;i<5;i++){const x=83+i*8;B(g,x,17+Math.sin(t*.45+i)*2,2,24,['#a8dcf5','#c6b7ff','#f4c8df'][i%3])}g.globalAlpha=1}
   // slow floating warm dust / snow pixels, deterministic and light-weight
@@ -1606,6 +1610,9 @@ if(now>fun.mug+5000){fun.spill=now+2500;fun.mug=now+40000;say.textContent='Дз�
   g.globalAlpha=1;
   if(!hold&&!hop&&!swipe&&!window.play&&now>nextHop&&sleepyT<0&&now>flare){hop=now+9000;lying=!lying}
   if(hop&&now>hop){hop=0;nextHop=now+20000;next=now+6000}
+  // Rug is a floor layer: draw it before the cat so paws and body stay in front.
+  E(g,76,137,38,10,'#33213f');E(g,76,135,35,8,'#87506f');E(g,76,134,31,6,'#bd7890');E(g,76,133,26,4,'#71466e');
+  for(let i=0;i<9;i++){B(g,51+i*6,132+(i%2)*2,2,1,'#f2c99b')}
   g.globalAlpha=dark?.78:1;
   g.save();g.translate(0,dark||!hop?-4:0);
   if(hold){const e=(now-hold)/1000;swipe=null;next=now+6000;nextHop=now+15000;
