@@ -2332,25 +2332,33 @@ function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:
   -S(7.95,8.45);
 
  const lift=S(2.3,3.35)-S(6.95,7.9);
+ const reach=S(1.35,2.3)-S(2.7,3.5)-S(6.8,7.6)+S(7.7,8.4);
+ const holdAmt=Math.max(0,Math.min(lift,S(2.6,3.3)-S(6.9,7.85)));
+ const bob=Math.sin(t*2.1)*1.1*holdAmt;
+ const crouchBob=Math.sin(t*3.2)*.8*Math.max(crouch,0);
 
  const moving=(e<1.3||e>8.4);
  const step=moving?Math.sin(e*10.5)*2.6:0;
 
  const sway=
   Math.sin(t*2.05)*1.35*(e>3.35&&e<6.95?1:0)
-  +Math.sin(t*1.25)*.35*lift;
+  +Math.sin(t*1.25)*.35*lift
+  +Math.sin(t*1.9)*.9*crouchBob
+  +bob*.3;
 
  const px=140-66*walk+66*away+sway;
 
  const br=
   Math.sin(t*1.8)*.55
-  +Math.sin(t*1.35)*.25*lift;
+  +Math.sin(t*1.35)*.25*lift
+  +crouchBob*.6
+  +Math.sin(t*1.5)*.4*holdAmt;
 
- const hip=114+crouch*22-Math.abs(step)*.3-lift*.8;
+ const hip=114+crouch*22-Math.abs(step)*.3-lift*.8+crouchBob;
  const sh=hip-34+br*.5+Math.sin(t*1.6)*.25*lift;
- const hy=sh-12+br*.3;
+ const hy=sh-12+br*.3+Math.sin(t*1.2)*.2*holdAmt;
 
- const tilt=lift*.16+crouch*.025+Math.sin(t*.7)*.02;
+ const tilt=lift*.16+crouch*.025+Math.sin(t*.7)*.02+Math.sin(t*1.1)*.03*holdAmt+crouchBob*.012;
 
  const sw=Math.round(
   Math.sin(t*2.4)-step*.4+Math.sin(t*1.8)*.15*lift
@@ -2367,6 +2375,9 @@ function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:
   +Math.sin(t*2.2)*.55*lift;
 
  const cw=44-8*lift;
+ const catDip=(1-lift)*Math.sin(Math.min(1,Math.max(0,(e-6.9)/.5))*Math.PI)*3;
+ const catXf=catX+Math.sin(t*1.7)*1.2*lift;
+ const catYf=catY+catDip+Math.sin(t*2.4)*.8*lift;
 
  const X=Math.round(px*GS),
        SH=Math.round(sh*GS),
@@ -2394,7 +2405,7 @@ function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:
   {...HAIR,base:'#673823',light:'#7a4529',depth:3});tiltHead(hb,out);
  // ноги: джинсы одним силуэтом, швы и подвороты
  const legs=[sPoly([[X-14,HIP-3],[X+14,HIP-3],[X+13,HIP+10],[X-13,HIP+10]])],seams=[];
- for(const m of [-1,1]){const f=X+Math.round((m*5+m*step)*GS),knee=[X+m*(7+crouch*13),(HIP+FL-2)/2],top=[X+m*7,HIP+6],end=[f,FL-8];
+ for(const m of [-1,1]){const f=X+Math.round((m*5+m*step)*GS),knee=[X+m*(7+crouch*10+Math.abs(step)*1.5),(HIP+FL-2)/2+crouch*8],top=[X+m*7,HIP+6],end=[f,FL-8];
   legs.push(sLimb([top,knee],12),sLimb([knee,end],11));seams.push([top,knee,end,m,f])}
  part(out,legs,{...JEAN,depth:3});
  for(const[top,knee,end,m]of seams){part(out,[sLimb([[top[0]-m,top[1]+4],[knee[0]-m*2,knee[1]],[end[0]-m,end[1]-4]],1.3)],{base:'#6fa6e4'});
@@ -2442,24 +2453,24 @@ function drawHold(main,t,e){const lc=girlCv.getContext('2d',{willReadFrequently:
  // заколка-остролист
  h.map(X+8,HY-15,['..gg...','.gGgrr.','ggg.rRr','....rr.','...gg..'],{g:'#2f7a58',G:'#6cc795',r:'#e4405c',R:'#ffb0bc'});
  tiltHead(h,out);
- const arms=pxBuf(),reach=Math.max(lift,S(1.5,2.2)-S(8,8.5)),front=reach<.05?out:arms,A_=[];
- for(const m of [-1,1]){const sx=px+m*10,hx=px+m*15.5+(catX+m*11-px-m*15.5)*reach,hz=hip+1+(catY-4-hip-1)*reach,
-   el=[sx+m*(3.5+8.5*reach),(sh+3+hz)/2*(1-reach)+(hz-4)*reach],P=([a,b])=>[a*GS,b*GS],A=P([sx,sh+3]),B_=P(el),H=P([hx,hz]);
+ const arms=pxBuf(),armReach=Math.max(lift,reach),front=armReach<.05?out:arms,A_=[];
+ for(const m of [-1,1]){const sx=px+m*10,hx=px+m*15.5+(catXf+m*11-px-m*15.5)*armReach,hz=hip+1+(catYf-4-hip-1)*armReach-holdAmt*6+Math.sin(t*2.2)*1.5*holdAmt,
+   el=[sx+m*(3.5+8.5*armReach),(sh+3+hz)/2*(1-armReach)+(hz-4)*armReach],P=([a,b])=>[a*GS,b*GS],A=P([sx,sh+3]),B_=P(el),H=P([hx,hz]);
   A_.push({m,A,B_,H});part(out,[sLimb([A,B_],10)],{...RED,depth:3});
   for(const a of [.45,.62]){const c=[A[0]+(B_[0]-A[0])*a,A[1]+(B_[1]-A[1])*a];
    for(let i=-4;i<=4;i++){const x=Math.round(c[0])+i,y=Math.round(c[1])+(a>.5&&(i&1)?1:0);if(out.has(x,y))out.set(x,y,WHITE)}}}
  for(const{m,B_,H}of A_){const mid=[(B_[0]+H[0]*4)/5,(B_[1]+H[1]*4)/5],d=Math.hypot(H[0]-mid[0],H[1]-mid[1])||1,w=[H[0]-(H[0]-mid[0])/d*4.5,H[1]-(H[1]-mid[1])/d*4.5],
-   hcx=Math.round(H[0]-m*reach*2),hcy=Math.round(H[1]),hand=[sEll(hcx,hcy+1,4.2,4)];
-  for(let i=0;i<3;i++)hand.push(sLimb([[hcx,hcy-2+i*3],[hcx-m*(3+reach*5),hcy-2+i*3+(1-reach)*4]],2.6));
+   hcx=Math.round(H[0]-m*armReach*2+holdAmt*2),hcy=Math.round(H[1]+holdAmt*1.5),hand=[sEll(hcx,hcy+1,4.2,4)];
+  for(let i=0;i<3;i++)hand.push(sLimb([[hcx,hcy-2+i*3],[hcx-m*(3+reach*5),hcy-2+i*3+(1-armReach)*4]],2.6));
   part(front,[sLimb([B_,mid],9)],{...RED,depth:3});
   part(front,[sLimb([mid,w],7.6)],{...GREEN,depth:1,tex:(x,y)=>(x+y)%3===0&&GREEN.shade});
   part(front,hand,{...SKIN,depth:1});
-  if(reach>.5)for(let i=0;i<2;i++)for(let k=1;k<6;k++)front.set(hcx-m*(k+1),hcy+i*3-1,SKIN.shade)}
+  if(armReach>.5)for(let i=0;i<2;i++)for(let k=1;k<6;k++)front.set(hcx-m*(k+1),hcy+i*3-1,SKIN.shade)}
  flush(out);
- if(lift<.02&&crouch<.05){E(main,78,147,19,3,'#1a0d1855');sitAt(main,t,FLOOR,1)}else sitAt(main,t,{x:catX,y:catY,w:cw,h:cw},1);
+ if(lift<.02&&crouch<.05){E(main,78,147,19,3,'#1a0d1855');sitAt(main,t,FLOOR,1)}else sitAt(main,t,{x:catXf,y:catYf,w:cw,h:cw},1);
 
  { // тёплый свет на шёрстке котика
-  main.save();main.globalCompositeOperation='lighter';const lx=lift<.02&&crouch<.05?78:catX,ly=(lift<.02&&crouch<.05?144:catY)-22,q=main.createRadialGradient(lx-10,ly,2,lx,ly,26);
+  main.save();main.globalCompositeOperation='lighter';const lx=lift<.02&&crouch<.05?78:catXf,ly=(lift<.02&&crouch<.05?144:catYf)-22,q=main.createRadialGradient(lx-10,ly,2,lx,ly,26);
   q.addColorStop(0,`rgba(255,150,60,${.13+.03*Math.sin(t*7)})`);q.addColorStop(1,'rgba(255,150,60,0)');main.fillStyle=q;main.fillRect(lx-28,ly-28,56,56);main.restore()}
  flush(arms);
  if(e>3.3&&e<7)for(let i=0;i<3;i++){const u=(e*.7+i/3)%1,x=px+[-22,21,-15][i],y=sh+6-u*26;main.globalAlpha=1-u;E(main,x-1.3,y,1.7,1.7,'#ff7fbd');E(main,x+1.3,y,1.7,1.7,'#ff7fbd');T(main,[[x-3,y+.5],[x+3,y+.5],[x,y+4]],'#ff7fbd');main.globalAlpha=1}}
