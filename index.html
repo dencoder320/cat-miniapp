@@ -25,38 +25,21 @@
   .eyebrow { color:#d5c1f5; font-size:11px; letter-spacing:.22em; text-transform:uppercase; opacity:.9; }
   h1 { margin:0; font-size:clamp(23px,6vw,34px); line-height:1.35; text-shadow:0 3px 0 #382447,0 0 22px #d4a9ff55; }
   .hint { margin:0; color:#d9cce9; font-size:13px; line-height:1.55; max-width:330px; min-height:3.1em; display:flex; align-items:center; justify-content:center; }
-  .cat-wrap { width:min(72vw,280px); aspect-ratio:1; display:grid; place-items:center; position:relative; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 12px 18px #09071199); opacity:0; transform:scale(.7); animation:catFloat 3.2s ease-in-out infinite; animation-play-state:paused; }
-  .cat-wrap.awake { animation-play-state:running; }
-  .cat-wrap.petted { animation:catPet .48s ease; }
+  /* One motion controller for the cat: independent from the reveal/exit on its wrapper. */
+  .cat-wrap { width:min(72vw,280px); aspect-ratio:1; display:grid; place-items:center; position:relative; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 12px 18px #09071199); opacity:0; transform:scale(.7); }
+  #cat { transform-origin:50% 91%; }
   .tap-prompt { display:none; color:#ffe1f2; font-size:12px; letter-spacing:.12em; padding:9px 14px; border:1px solid #e8a9d2; background:#3a254dcc; box-shadow:0 0 18px #f5a9df44; border-radius:4px; animation:promptPulse 1.35s ease-in-out infinite; }
   .tap-prompt.show { display:block; }
   @keyframes promptPulse { 0%,100%{transform:scale(1);opacity:.78;box-shadow:0 0 12px #f5a9df33} 50%{transform:scale(1.055);opacity:1;box-shadow:0 0 24px #f5a9df88} }
-  @keyframes catPet { 0%,100%{transform:scale(1)} 35%{transform:scale(1.09) rotate(-2deg)} 70%{transform:scale(.98) rotate(2deg)} }
-  .heart-pop { position:absolute; z-index:4; pointer-events:none; color:#ffc5e4; font-size:18px; text-shadow:0 0 12px #ff9bd5; animation:heartRise 1.15s ease-out forwards; }
-  @keyframes heartRise { 0%{opacity:0;transform:translate(0,8px) scale(.5)} 20%{opacity:1} 100%{opacity:0;transform:translate(var(--drift),-58px) scale(1.25)} }
-  .cat-wrap.purring { animation:catPurr .16s ease-in-out infinite alternate; }
-  .cat-wrap.purring:after { opacity:.38; filter:blur(23px); }
-  .cat-wrap.purring canvas { animation:softBreath .42s ease-in-out infinite alternate; }
- .cat-wrap.petted canvas { animation:happyBounce .52s ease; }
- .cat-wrap.react-curious canvas { animation:reactTilt .62s ease; }
- .cat-wrap.react-playful canvas { animation:reactHop .58s ease; }
- .cat-wrap.react-stretch canvas { animation:reactStretch .72s ease; }
- .cat-wrap.awake.sleeping canvas { animation:sleepNod 3.8s ease-in-out infinite; transform-origin:50% 62%; }
- .cat-wrap.purring { animation:catPurr .12s ease-in-out infinite alternate; }
- @keyframes sleepNod { 0%,72%,100%{transform:rotate(0) translateY(0)} 82%{transform:rotate(1.2deg) translateY(1px)} 91%{transform:rotate(-.8deg) translateY(1px)} }
- @keyframes reactTilt { 0%,100%{transform:rotate(0)} 35%{transform:rotate(-3deg) translateY(-2px)} 70%{transform:rotate(2deg)} }
- @keyframes reactHop { 0%,100%{transform:translateY(0)} 35%{transform:translateY(-7px) rotate(2deg)} 65%{transform:translateY(1px) rotate(-2deg)} }
- @keyframes reactStretch { 0%,100%{transform:scale(1)} 35%{transform:scale(1.035, .96) translateY(2px)} 70%{transform:scale(.99,1.02)} }
- @keyframes happyBounce { 0%,100%{transform:translateY(0) scale(1)} 28%{transform:translateY(-5px) scale(1.025)} 58%{transform:translateY(1px) scale(.99)} }
- .cat-wrap.awake canvas { animation:softBreath 3.4s ease-in-out infinite; transform-origin:50% 70%; }
- @keyframes softBreath { 0%,100%{transform:scale(1)} 50%{transform:scale(1.012,1.018)} }
-  @keyframes catPurr { from{translate:-.6px 0;rotate:-.25deg} to{translate:.6px 0;rotate:.25deg} }
+  .heart-pop { position:absolute; z-index:4; pointer-events:none; color:#ffc5e4; font-size:18px; text-shadow:0 0 12px #ff9bd5; animation:heartRise 1.15s cubic-bezier(.22,.65,.3,1) forwards; }
+  @keyframes heartRise { 0%{opacity:0;transform:translate(0,8px) scale(.5) rotate(-8deg)} 22%{opacity:1;transform:translate(0,0) scale(1.12)} 55%{opacity:1} 100%{opacity:0;transform:translate(var(--drift),-58px) scale(.85) rotate(8deg)} }
   .purr-note { position:absolute; z-index:4; right:-3%; top:64%; color:#f7d8f0; font-size:10px; letter-spacing:.08em; opacity:0; pointer-events:none; text-shadow:0 0 10px #e9a7e8; }
-  .purr-note.show { animation:purrNote 1.3s ease-out forwards; }
+  .purr-note.show { animation:purrNote 1.3s ease-in-out forwards; }
   @keyframes purrNote { 0%{opacity:0;transform:translateY(6px)} 25%,65%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-8px)} }
-  @keyframes catFloat { 0%,100%{translate:0 0} 50%{translate:0 -4px} }
   canvas { width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; }
-  .cat-wrap:after { content:""; position:absolute; width:70%;height:13%;bottom:8%;border-radius:50%;background:#c59ae9;filter:blur(19px);opacity:.2; }
+  .cat-wrap:after { content:""; position:absolute; z-index:-1; pointer-events:none; width:70%;height:13%;bottom:8%;border-radius:50%;background:#c59ae9;filter:blur(19px);opacity:.2; transition:opacity .55s ease, transform .55s ease; }
+  .cat-wrap.purring:after { opacity:.38; transform:scale(1.08); }
+  @media (prefers-reduced-motion:reduce) { .cat-wrap:after{transition:none} #cat{transform:none!important} }
   .button { border:1px solid #b99cdb; background:linear-gradient(180deg,#654778,#49345f); color:white; border-radius:4px; padding:13px 22px; min-width:190px; font:inherit; font-size:13px; letter-spacing:.04em; box-shadow:0 4px 0 #2c203c,0 0 22px #c59ae933; cursor:pointer; transition:transform .15s,filter .15s; }
   .button:active { transform:translateY(3px); box-shadow:0 1px 0 #2c203c; }
   .button:focus-visible { outline:2px solid #fff; outline-offset:4px; }
@@ -297,14 +280,24 @@ const action=document.getElementById('action'),hint=document.getElementById('hin
  sub=document.getElementById('subfinal'),eyebrow=document.getElementById('eyebrow'),
  catWrap=document.getElementById('catWrap'),tapPrompt=document.getElementById('tapPrompt'),
  purrNote=document.getElementById('purrNote');
-let stage=0, startTime=performance.now(), blinkAt=2600, blinkUntil=0, lastTap=0;
-let reaction='idle', reactionUntil=0, winkSide=0;
+let stage=0, startTime=performance.now(), blinkAt=startTime+2600, blinkStart=-Infinity;
+let reaction='idle', reactionStart=-Infinity, reactionUntil=0, winkSide=0;
 let lastInteraction=performance.now(), earBoostUntil=0, tailCurlUntil=0;
 let sleepy=false;
+const catReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const catClamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
+const catEase=v=>{v=catClamp(v);return v*v*(3-2*v)};
+const catMix=(a,b,k)=>a+(b-a)*k;
+const catPulse=(age,duration,attack=.24)=>age<0||age>=duration?0:age<duration*attack?catEase(age/(duration*attack)):1-catEase((age-duration*attack)/(duration*(1-attack)));
+const catApproach=(a,b,dt,speed)=>catMix(a,b,1-Math.exp(-dt*speed));
+const catPose={purr:0,sleep:0,curl:0,lid:0,head:0,left:0,right:0,tilt:0,lift:0,sx:1,sy:1};
+let catMotionLast=performance.now(),catTailPhase=0,catBreathPhase=0,catTouchAt=-Infinity;
+let catSlowStart=-Infinity,nextCatSlow=startTime+8800;
 // The cat gently follows a finger or mouse pointer.
 let targetLookX=0,targetLookY=0,lookX=0,lookY=0;
 function updateLook(clientX,clientY){
  const r=catWrap.getBoundingClientRect();
+ if(!r.width||!r.height)return;
  const nx=(clientX-(r.left+r.width/2))/(r.width/2);
  const ny=(clientY-(r.top+r.height/2))/(r.height/2);
  targetLookX=Math.max(-1,Math.min(1,nx));
@@ -313,52 +306,108 @@ function updateLook(clientX,clientY){
 window.addEventListener('pointermove',e=>updateLook(e.clientX,e.clientY),{passive:true});
 window.addEventListener('pointerdown',e=>updateLook(e.clientX,e.clientY),{passive:true});
 window.addEventListener('pointerleave',()=>{targetLookX=0;targetLookY=0;});
+window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){targetLookX=0;targetLookY=0;}},{passive:true});
+window.addEventListener('pointercancel',()=>{targetLookX=0;targetLookY=0;},{passive:true});
 
 function px(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
 // Миндалевидный кошачий глаз: внешний уголок чуть приподнят, радужка на весь глаз, узкий зрачок
-function almondEye(P,cx,cy,m,gx=0,gy=0){
+function almondEye(P,cx,cy,m,gx=0,gy=0,closed=0){
  const top=[0,-1,-2,-3,-3,-3,-3,-3,-3,-2,-1],bot=[1,2,3,3,4,4,3,3,2,1,0];
- for(let u=-5;u<=5;u++){const x=cx+u*m,a=top[u+5],b=bot[u+5];
-  for(let y=a;y<=b;y++)P(x,cy+y,1,1,y===a?'#4a2416':y===b||Math.abs(u)===5?'#9a5526':y<-1?'#6f7f2a':y<1?'#98ab38':y<3?'#c4c94e':'#e3d873');
+ const open=1-catClamp(closed);
+ // At the end of a blink keep a fine, relaxed lid rather than blanking the whole eye.
+ if(open<.14){for(let u=-5;u<=5;u++)P(cx+u,cy+Math.round(u*u/22),1,1,'#5a2a20');return}
+ for(let u=-5;u<=5;u++){
+  const x=cx+u*m,a=Math.round(top[u+5]*open),b=Math.max(a+1,Math.round(bot[u+5]*open));
+  for(let y=a;y<=b;y++){
+   const dx=x-cx-gx,dy=y-gy;
+   let col=y===a?'#4a2416':y===b||Math.abs(u)===5?'#9a5526':y<-1?'#6f7f2a':y<1?'#98ab38':y<3?'#c4c94e':'#e3d873';
+   if(y>a&&y<b&&Math.abs(u)<5){
+    if((Math.abs(dx)<=1&&dy>=-1&&dy<=1)||(dx===0&&dy>=-3&&dy<=3))col='#1d1418';
+    if(dx>=-2&&dx<=-1&&dy>=-2&&dy<=-1)col='#fffdf2';
+    if(dx===2&&dy===2)col='#fff6c8';
+   }
+   P(x,cy+y,1,1,col);
+  }
  }
- P(cx-1+gx,cy-1+gy,3,3,'#1d1418');P(cx+gx,cy-3+gy,1,7,'#1d1418');
- P(cx-2+gx,cy-2+gy,2,2,'#fffdf2');P(cx+2+gx,cy+2+gy,1,1,'#fff6c8');
 }
 const mainFrames=new Map();
-let earLift=0,eyeGX=0,eyeGY=0,eyeCross=0,eyeHappy=false;
+let earLift=0,eyeGX=0,eyeGY=0,eyeCross=0,eyeHappy=false,eyeWink=0,eyeWinkSide=0;
 function renderMain(q){
  const g=kit.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,64,72);
- if(!q.curl)plume(g,Array.from({length:9},(_,i)=>{const k=i/8;return[45+Math.sin(k*2.7)*10+q.s*k*k,65-k*25,7-k*2]}));
+ const tail=Array.from({length:10},(_,i)=>{
+  const k=i/9;
+  return[catMix(45+Math.sin(k*2.7)*10+q.s*k*k,51-k*34,q.curl),catMix(65-k*25,62+Math.sin(k*Math.PI)*5,q.curl),catMix(7-k*2,6-k*2,q.curl)];
+ });
+ plume(g,tail);
  fur(g,31,53,15,15,'#d87530',18,4);E(g,31,52,13,14,'#e88b3b');
  for(const x of [16,42])for(let i=0;i<3;i++)T(g,[[x,49+i*5],[x+8,51+i*5],[x,52+i*5]],'#b95724');
  legs(g,q.l,q.r,q.busy,true);
  for(let i=0;i<11;i++){const x=16+i*3;T(g,[[x-3,37],[x,51+hash(i)*7-Math.abs(i-5)],[x+3,37]],i%2?'#ffe6bd':'#ffd08a')}
- if(q.curl)plume(g,Array.from({length:10},(_,i)=>{const k=i/9;return[51-k*34,62+Math.sin(k*3.14)*5,6-k*2]}));
- lidQ=q.k;earLift=q.ear;eyeGX=q.gx;eyeGY=q.gy;eyeCross=q.cross;eyeHappy=q.happy;
+ if(q.curl>.25){g.save();g.globalAlpha=catEase((q.curl-.25)/.75);plume(g,tail);g.restore()}
+ lidQ=q.k;earLift=q.ear;eyeGX=q.gx;eyeGY=q.gy;eyeCross=q.cross;eyeHappy=q.happy;eyeWink=q.wink;eyeWinkSide=q.side;
  catHead(g,32,28+q.head,0);outline(kit,'#5a2a20');rim(g);whisk(g,32,28+q.head);
- eyeGX=eyeGY=eyeCross=earLift=0;eyeHappy=false;return kit;
+ lidQ=eyeGX=eyeGY=eyeCross=earLift=eyeWink=eyeWinkSide=0;eyeHappy=false;return kit;
 }
 function drawCat(now){
- const t=(now-startTime)/1000;
+ const dt=catClamp((now-catMotionLast)/1000,0,.05);
+ catMotionLast=now;
  ctx.clearRect(0,0,48,48);
- const purring=catWrap.classList.contains('purring'),mood=now<reactionUntil?reaction:'idle';
- const doze=stage===1&&(now-lastInteraction>18000||now<napUntil);sleepy=doze;
- lookX+=(targetLookX-lookX)*0.14;lookY+=(targetLookY-lookY)*0.14;
- if(now>=blinkAt){blinkUntil=now+145;blinkAt=now+2200+Math.random()*1800}
- const age=now/1000-mainSlow,p=age>=0&&age<1.2?age/1.2:((now/1000)%13)/1.2;
- let k=p<1&&!act?Math.round(Math.min(1,Math.sin(Math.PI*p)*1.5)*4)/4:0;
- if(doze||now<blinkUntil)k=1;
+ const reduced=catReducedMotion.matches,purring=stage===1&&catWrap.classList.contains('purring'),mood=now<reactionUntil?reaction:'idle';
+ const active=!!act||game>=0||flying;
+ const doze=stage===1&&!active&&(now-lastInteraction>18000||now<napUntil);sleepy=doze;
+ const pose=catPose;
+ pose.purr=catApproach(pose.purr,purring&&!doze?1:0,dt,5);
+ pose.sleep=catApproach(pose.sleep,doze?1:0,dt,4);
+ pose.curl=catApproach(pose.curl,doze||now<tailCurlUntil?1:0,dt,4);
+ lookX=catApproach(lookX,doze?0:targetLookX,dt,10);lookY=catApproach(lookY,doze?0:targetLookY,dt,10);
+ catTailPhase+=dt*catMix(1.8,2.7,pose.purr);
+ catBreathPhase+=dt*catMix(catMix(1.7,2.8,pose.purr),1.25,pose.sleep);
+ const breath=Math.sin(catBreathPhase)*.5+.5;
+ if(now>=blinkAt){blinkStart=now;blinkAt=now+2600+Math.random()*2400}
+ if(now>=nextCatSlow){catSlowStart=now;nextCatSlow=now+10000+Math.random()*6000}
+ // Close quickly, pause briefly, then reopen. Slow blinks use the same lid shape.
+ const blink=(age,close,hold,open)=>age<0||age>=close+hold+open?0:age<close?catEase(age/close):age<close+hold?1:1-catEase((age-close-hold)/open);
+ const manual=blink(now-mainSlow*1000,360,240,600);
+ const slow=active||purring?0:blink(now-catSlowStart,400,280,620);
+ const quick=blink(now-blinkStart,85,45,145);
+ const age=(now-reactionStart)/1000,duration=Math.max(.001,(reactionUntil-reactionStart)/1000);
+ const reactionAmount=mood==='idle'?0:catPulse(age,duration);
+ const touch=catPulse((now-catTouchAt)/1000,.64,.26);
  const fly=act==='fly'?(now-actStart)/1000:-1;
- const knead=purring?Math.round(Math.max(0,Math.sin(t*10))*2):0;
- const q={ear:Math.sin(t*1.35)>.96?(Math.floor(t*14)%2?2:0):0,busy:(game>=0&&game!==2)||act==='bed',s:Math.round(Math.sin(t*(purring?5.2:2.25))*4),curl:doze||now<tailCurlUntil,k,
-  happy:(purring&&!doze)||fly>3,gx:Math.round(lookX),gy:Math.round(lookY),
-  cross:fly>=0&&fly<=3?Math.round(Math.min(1,Math.max(0,fly-1)/.8)*2):0,
-  l:mood==='stretch'?-2:knead,r:game===2?Math.round(Math.sin(((now-gameStart)/1000%1.4)/1.4*Math.PI)*8):mood==='stretch'?-2:mood==='playful'?7:purring?2-knead:0,head:mood==='curious'?-1:0};
- if(q.happy)q.k=0;
+ const lidTarget=Math.max(doze?1:0,quick,slow,manual,pose.purr*.42,mood==='bliss'?reactionAmount*.96:0,fly>3?.85:0);
+ pose.lid=catApproach(pose.lid,lidTarget,dt,28);
+ const wink=mood==='playful'&&!doze?blink(age*1000-180,95,115,190):0;
+ const knead=(Math.sin(catTailPhase*2.8)*.5+.5)*pose.purr;
+ const left=mood==='stretch'?-3*reactionAmount:2.4*knead;
+ const right=game===2?Math.sin(((now-gameStart)/1000%1.4)/1.4*Math.PI)*8:mood==='stretch'?-3*reactionAmount:mood==='playful'?6*reactionAmount:2.4*(pose.purr-knead);
+ pose.left=catApproach(pose.left,left,dt,12);pose.right=catApproach(pose.right,right,dt,12);
+ pose.head=catApproach(pose.head,pose.sleep*1.6-(mood==='curious'?reactionAmount:0)+pose.purr*breath*.6,dt,9);
+ const twitch=Math.max(0,Math.sin(catTailPhase*.73)-.91)/.09;
+ const earBoost=catPulse((now-earBoostUntil+850)/1000,.85);
+ const q={ear:reduced?0:Math.round(Math.max(twitch,earBoost*.85)*2),busy:(game>=0&&game!==2)||act==='bed',
+  s:reduced?0:Math.round((Math.sin(catTailPhase)+.22*Math.sin(catTailPhase*2-.5))*4*(1-pose.sleep*.8)),
+  curl:Math.round(pose.curl*4)/4,k:Math.round(catClamp(pose.lid)*8)/8,
+  happy:false,gx:Math.round(lookX),gy:Math.round(lookY),cross:fly>=0&&fly<=3?Math.round(catEase((fly-1)/.8)*2):0,
+  l:Math.round(reduced?left:pose.left),r:Math.round(reduced?right:pose.right),head:Math.round(pose.head),
+  wink:Math.round(wink*8)/8,side:wink>0?winkSide:0};
+ // LRU cache: keep frequently used pixel poses; no all-at-once reset on a busy frame.
  const key=Object.values(q).join();let f=mainFrames.get(key);
- if(!f){if(mainFrames.size>300)mainFrames.clear();const src=renderMain(q);f=document.createElement('canvas');f.width=64;f.height=72;f.getContext('2d').drawImage(src,0,0);mainFrames.set(key,f)}
+ if(f){mainFrames.delete(key);mainFrames.set(key,f)}
+ else{const src=renderMain(q);f=document.createElement('canvas');f.width=64;f.height=72;f.getContext('2d').drawImage(src,0,0);mainFrames.set(key,f);
+  if(mainFrames.size>256)mainFrames.delete(mainFrames.keys().next().value)}
  E({fillRect:(a,b,c,d)=>ctx.fillRect(a,b,c,d),set fillStyle(v){ctx.fillStyle=v}},24,46,17,2,'#171126');
  ctx.drawImage(f,8/3,0,128/3,48);
+ // Compose one continuous transform instead of restarting competing CSS animations.
+ // Keep props steady during feeding and games; the pixel pose still animates underneath.
+ const weight=active||stage!==1||reduced?0:1;
+ const stretch=mood==='stretch'?reactionAmount:0,curious=mood==='curious'?reactionAmount:0,playful=mood==='playful'?reactionAmount:0,shy=mood==='shy'?reactionAmount:0;
+ const lift=(.24+.76*(1-pose.sleep))*breath*-.8-3.3*touch-4*playful;
+ const tilt=curious*-4+shy*2+playful*1.8+pose.purr*.28*Math.sin(catBreathPhase*3)+lookX*.45;
+ const sx=1+.01*breath+.034*touch+.04*stretch-.018*playful;
+ const sy=1+.021*breath-.025*stretch+.045*playful+.018*touch;
+ pose.lift=catApproach(pose.lift,lift*weight,dt,14);pose.tilt=catApproach(pose.tilt,tilt*weight,dt,12);
+ pose.sx=catApproach(pose.sx,catMix(1,sx,weight),dt,13);pose.sy=catApproach(pose.sy,catMix(1,sy,weight),dt,13);
+ canvas.style.transform=reduced?'none':`translateY(${pose.lift.toFixed(2)}%) rotate(${pose.tilt.toFixed(2)}deg) scale(${pose.sx.toFixed(4)},${pose.sy.toFixed(4)})`;
 }
 // Четыре игры с клубком, рисуются поверх котика.
 const GAMES=['Перекидывает клубок из лапки в лапку!','Катает клубок туда-сюда.','Подбросил и ловит!','Обнял клубок и пинает задними лапками.'];
@@ -377,21 +426,24 @@ function drawPlay(now){
  const t=(now-gameStart)/1000;
  if(t>4.2){game=-1;targetLookX=targetLookY=0;$('yarn').style.visibility='';return}
  let x=24,y=37,turn=Math.floor(t*8);
- if(game===0){const k=Math.sin(t*4.5);x=24+k*9;y=36-(1-k*k)*7;paw(15,k<-.6?36:39);paw(33,k>.6?36:39)}
- if(game===1){x=24+Math.sin(t*3)*14;y=39;paw(x<22?17:15,x<22?35:39);paw(x>26?31:33,x>26?35:39)}
+ if(game===0){const k=Math.sin(t*4.5);x=24+k*9;y=36-(1-k*k)*7;const l=catEase((-k-.12)/.65),r=catEase((k-.12)/.65);paw(catMix(15,x,l),catMix(39,y+2,l));paw(catMix(33,x,r),catMix(39,y+2,r))}
+ if(game===1){x=24+Math.sin(t*3)*14;y=39;const l=catEase((24-x)/5),r=catEase((x-24)/5);paw(15+2*l,39-4*l);paw(33-2*r,39-4*r)}
  if(game===2){const k=(t%1.4)/1.4,h=Math.sin(k*Math.PI);y=37-h*28;x=43+Math.sin(k*Math.PI*2);
   for(let i=0;i<=40;i++){const q=i/40;px(30+(x-30)*q+Math.sin(q*6+t*5)*.8,43-h*3+(y+3-43+h*3)*q,1,1,'#ff9fd0')}
   targetLookX=1;targetLookY=(y-22)/14;drawBall(x,y,turn,true);return}
- if(game===3){x=24+Math.round(Math.sin(t*14));y=34;paw(17,33);paw(31,33);const k=Math.sin(t*16)>0?2:0;paw(18,40-k);paw(30,38+k)}
+ if(game===3){x=24+Math.sin(t*11);y=34;paw(17,33);paw(31,33);const k=1+Math.sin(t*12);paw(18,40-k);paw(30,38+k)}
  targetLookX=(x-24)/10;targetLookY=(y-22)/14;
  drawBall(x,y,turn);
- if(game===0){paw(x<20?x:15,x<20?y+2:39);paw(x>28?x:33,x>28?y+2:39)}
 }
-function animate(now){drawCat(now);drawPlay(now);drawExtras(now);requestAnimationFrame(animate);}
+function animate(now){
+ // The main cat is not visible during the letter or before introduction.
+ if(stage===1&&!document.hidden){drawCat(now);drawPlay(now);drawExtras(now)}else catMotionLast=now;
+ requestAnimationFrame(animate);
+}
 requestAnimationFrame(animate);
 
 function reveal(){
- if(stage!==0)return; stage=1;
+ if(stage!==0)return; stage=1; lastInteraction=performance.now(); catMotionLast=lastInteraction;
  title.textContent='Кажется, он выбрал именно тебя';
  hint.textContent='Он ждёт знакомства. Нажми прямо на котика!';
  tapPrompt.classList.add('show');
@@ -402,11 +454,11 @@ function reveal(){
   tapPrompt.textContent='♡ ГЛАДЬ ИЛИ ЖМИ ♡';
  catWrap.style.opacity='1';
  catWrap.style.transform='scale(1)';
- catWrap.animate(
-  [{transform:'scale(.75)',opacity:.25,filter:'blur(8px)'},
-   {transform:'scale(1.08)',opacity:1,filter:'blur(0)'},
-   {transform:'scale(1)',opacity:1,filter:'blur(0)'}],
-  {duration:1100,easing:'ease-out',fill:'forwards'}
+ if(!catReducedMotion.matches)catWrap.animate(
+  [{transform:'translateY(8px) scale(.78)',opacity:0},
+   {transform:'translateY(-2px) scale(1.035)',opacity:1,offset:.72},
+   {transform:'translateY(0) scale(1)',opacity:1}],
+  {duration:850,easing:'cubic-bezier(.22,.65,.3,1)'}
  );
 }
 let pets=0, purrTimer=null, reactionTimer=null;
@@ -419,7 +471,7 @@ function nextMood(){
  return moodBag.pop();
 }
 function setReaction(kind,duration=1150){
- reaction=kind; reactionUntil=performance.now()+duration;
+ reaction=kind; reactionStart=performance.now(); reactionUntil=reactionStart+duration;
  catWrap.classList.remove('react-curious','react-playful','react-stretch');
  if(kind==='curious')catWrap.classList.add('react-curious');
  if(kind==='playful')catWrap.classList.add('react-playful');
@@ -511,7 +563,7 @@ catWrap.addEventListener('pointermove',e=>{
  if(!last||stage!==1)return;
  path+=Math.hypot(e.clientX-last[0],e.clientY-last[1]); last=[e.clientX,e.clientY];
  if(path<45)return;
- path=0; stroked=true; lastInteraction=performance.now(); zone=zoneAt(e);
+ path=0; stroked=true; lastInteraction=performance.now(); napUntil=0; zone=zoneAt(e);
  addTrust(Math.ceil(zones[zone][2]/3)); showZone();
  catWrap.classList.add('purring'); purrNote.classList.add('show'); playPurr();
  clearTimeout(purrTimer); purrTimer=setTimeout(()=>{catWrap.classList.remove('purring');purrNote.classList.remove('show')},1800);
@@ -520,7 +572,7 @@ for(const n of ['pointerup','pointercancel'])catWrap.addEventListener(n,()=>last
 
 function petCat(){
  if(stage!==1)return;
- lastInteraction=performance.now();
+ lastInteraction=performance.now(); napUntil=0; catTouchAt=lastInteraction;
  sleepy=false;
  catWrap.classList.remove('sleeping');
  earBoostUntil=performance.now()+850;
@@ -529,10 +581,6 @@ function petCat(){
  const mood=nextMood();
  winkSide=pets%2;
  setReaction(mood,mood==='bliss'?1450:1100);
- catWrap.classList.remove('petted');
- void catWrap.offsetWidth;
- catWrap.classList.add('petted');
- setTimeout(()=>catWrap.classList.remove('petted'),520);
  const heart=document.createElement('span');
  heart.className='heart-pop'+(pets%4===0?' special':'');
  heart.textContent=pets%4===0?'♥':(pets%3===0?'♥':'♡');
@@ -577,7 +625,7 @@ function finish(){
  if(purrGain&&purrSrc)purrGain.gain.setTargetAtTime(0,audioCtx.currentTime,.4);
  title.classList.add('hidden'); hint.classList.add('hidden'); action.classList.add('hidden'); tapPrompt.classList.remove('show');
  eyebrow.textContent='МАЛЕНЬКОЕ ПОСЛАНИЕ';
- leaveAnim=catWrap.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:.4},{transform:'scale(.25)',opacity:0}],{duration:850,easing:'ease-in',fill:'forwards'});
+ leaveAnim=catWrap.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:.4},{transform:'scale(.25)',opacity:0}],{duration:catReducedMotion.matches?1:850,easing:'ease-in',fill:'forwards'});
  $('yarn').classList.add('hidden'); $('name').classList.add('hidden'); $('const').classList.add('done');
  leaveTimer=setTimeout(()=>{catWrap.classList.add('hidden');finalText.style.display='block';sub.style.display='block';},650);
 }
@@ -813,7 +861,7 @@ function drawExtras(now){
   drawButterfly(x+.5,y,flap);
  }
  if(act==='box')drawBox(t);
- if(act==='bed'){const k=Math.sin(t*9)>0?2:0;bed();paw(18,38-k);paw(30,36+k)}
+ if(act==='bed'){const k=1+Math.sin(t*7);bed();paw(18,38-k);paw(30,36+k)}
  else if(!act&&now<napUntil)bed();
  if(act==='window')drawWindow(t);
  if(jan1()&&now<napUntil&&!act){for(let i=0;i<8;i++)px(27+i*1.6,11-i*.5,11-i,2,'#d94f6a');px(25,12,14,3,'#fff');px(39,6,4,4,'#fff')}
@@ -1699,8 +1747,7 @@ function catHead(g,x,y,t){
  for(const m of [-1,1]){const e=x+m*8;
   const P=(a,b,w,h,c)=>B(g,a,b,w,h,c);
   if(eyeHappy){for(let u=-5;u<=5;u++)P(e+u,y+Math.round(u*u/9)-1,1,2,'#5a2a20')}
-  else almondEye(P,e,y+1,m,eyeCross?-m*eyeCross:eyeGX,eyeGY);
-  if(k>0){const h=Math.round(k*10);B(g,e-6,y-4,12,h,'#f3a64e');B(g,e-5,y-4+Math.min(h,7),10,1,'#5a2a20')}
+  else almondEye(P,e,y+1,m,eyeCross?-m*eyeCross:eyeGX,eyeGY,Math.max(k,(eyeWinkSide?m===1:m===-1)?eyeWink:0));
   E(g,x+m*13,y+8,4,2,'#ff7f8e55')}
  T(g,[[x-3,y+5],[x+3,y+5],[x,y+8]],'#e07c88');B(g,x,y+8,1,2,'#78404a');B(g,x-1,y+5,2,1,'#ffc0c8');for(const m of [-1,1])for(const [a,b] of [[5,8],[7,9],[5,10]])B(g,x+m*a,y+b,1,1,'#c98a5a');for(const [a,b] of [[-4,9],[-3,10],[-2,10],[-1,10],[1,10],[2,10],[3,10],[4,9]])B(g,x+a,y+b,1,1,'#78404a');
  drawAcc(g,x,y);
